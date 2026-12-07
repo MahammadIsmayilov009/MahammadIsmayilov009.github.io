@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The engineering project notebook of Mahammad Ismayilov, an Electrical Engineering student at ADA University.">
   <title>Home | Mahammad Ismayilov</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap mast">
-    <a href="index.html" class="brand">MI<span>.</span> <small>Mahammad Ismayilov</small></a>
+    <a href="index.html" class="brand" aria-label="Mahammad Ismayilov, home">MI<span>.</span> <small>Mahammad Ismayilov</small></a>
     <nav aria-label="Main navigation">
       <a href="index.html" aria-current="page">Home</a>
       <a href="about.html">About</a>
@@ -17,39 +18,56 @@
     </nav>
   </header>
   <main class="wrap" id="main">
-    <section class="hero">
-      <div>
-        <p class="label">Electrical engineering · ADA University</p>
-        <h1>Mahammad<br><em>Ismayilov.</em></h1>
-        <p class="lead">I study electrical engineering in Baku. This semester I built an OR gate, helped teach an AI lesson in Lankaran, and tested a tape-following robot with my team.</p>
+    <section class="hero" aria-labelledby="intro-title">
+      <div class="hero-copy">
+        <p class="label"><span class="status-dot" aria-hidden="true"></span> SITE 1101 · Project 04 · Baku, Azerbaijan</p>
+        <h1 id="intro-title">Mahammad<br><em>Ismayilov.</em></h1>
+        <p class="lead">I’m an Electrical Engineering student at ADA University. So far, I’ve built an OR gate on a breadboard, helped prepare an AI lesson for school students, and worked with my team on an EV3 robot. This is my project notebook.</p>
         <a class="btn" href="projects.html">View my projects <span aria-hidden="true">→</span></a>
       </div>
-      <figure class="portrait"><img src="assets/profile.webp" alt="Portrait of Mahammad Ismayilov"><figcaption>Mahammad Ismayilov <span>Baku, Azerbaijan</span></figcaption></figure>
+      <figure class="portrait">
+        <span class="photo-tag">FIELD NOTES · 01</span>
+        <img src="assets/profile.webp" alt="Portrait of Mahammad Ismayilov">
+        <figcaption><strong>Mahammad Ismayilov</strong><span>Electrical Engineering · ADA University</span></figcaption>
+      </figure>
     </section>
-    <section class="work">
-      <div class="sectionhead"><h2>Project notebook</h2><p class="label">SITE 1101 · Fall 2026</p></div>
-      <div class="cards"><a class="card" href="projects.html#logic">
-      <div class="thumb"><img src="assets/logic.webp" alt="Breadboard used in our logic gates project"></div>
-      <p class="label">Digital electronics</p>
-      <h3>Logic gates <span aria-hidden="true">↗</span></h3>
-      <p>Building four gates with transistors, buttons and LEDs.</p>
-    </a>
-    <a class="card" href="projects.html#ai">
-      <div class="thumb"><img src="assets/class.webp" alt="Our school outreach session in Lankaran"></div>
-      <p class="label">School outreach</p>
-      <h3>Hour of AI <span aria-hidden="true">↗</span></h3>
-      <p>An AI lesson taught from laptops in a school in Lankaran.</p>
-    </a>
-    <a class="card" href="projects.html#robot">
-      <div class="thumb"><img src="assets/robot.webp" alt="Our LEGO Mindstorms robot"></div>
-      <p class="label">Robotics</p>
-      <h3>LEGO Mindstorms EV3 <span aria-hidden="true">↗</span></h3>
-      <p>Testing a robot on a rectangular tape route.</p>
-    </a></div>
+
+    <section class="work" aria-labelledby="work-title">
+      <div class="sectionhead">
+        <div><p class="label">Selected work / 2026</p><h2 id="work-title">Project notebook</h2></div>
+        <p class="folio">THREE PROJECTS <span aria-hidden="true">·</span> ONE SEMESTER</p>
+      </div>
+      <div class="cards">
+        <a class="card" href="projects.html#logic" aria-label="Read about the Logic gates project">
+          <div class="thumb"><img src="assets/logic.webp" alt="Breadboard used in our logic gates project" loading="lazy"><span class="project-number">01</span></div>
+          <p class="label">Digital electronics</p>
+          <h3>Logic gates <span aria-hidden="true">↗</span></h3>
+          <p>Building four gates with transistors, buttons and LEDs.</p>
+          <span class="card-link">Open project <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="card" href="projects.html#ai" aria-label="Read about the Hour of AI project">
+          <div class="thumb"><img src="assets/class.webp" alt="Our school outreach session in Lankaran" loading="lazy"><span class="project-number">02</span></div>
+          <p class="label">School outreach</p>
+          <h3>Hour of AI <span aria-hidden="true">↗</span></h3>
+          <p>An AI lesson taught from laptops in a school in Lankaran.</p>
+          <span class="card-link">Open project <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="card" href="projects.html#robot" aria-label="Read about the LEGO Mindstorms EV3 project">
+          <div class="thumb"><img src="assets/robot.webp" alt="Our LEGO Mindstorms robot" loading="lazy"><span class="project-number">03</span></div>
+          <p class="label">Robotics</p>
+          <h3>LEGO Mindstorms EV3 <span aria-hidden="true">↗</span></h3>
+          <p>Testing a robot on a rectangular tape route.</p>
+          <span class="card-link">Open project <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
     </section>
   </main>
-  <footer class="wrap"><span>Mahammad Ismayilov · ADA University</span>
-    <a href="https://github.com/MahammadIsmayilov009/MahammadIsmayilov009.github.io"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.5 21.4v-2.6c-2.8.6-3.4-1.2-3.4-1.2-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.5 1.2 3.1.9.1-.7.4-1.2.7-1.5-2.3-.3-4.7-1.1-4.7-5.2 0-1.2.4-2.1 1.1-2.9-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1a10.5 10.5 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.7 1.1 2.9 0 4.1-2.4 4.9-4.7 5.2.4.3.7 1 .7 2v3.6A11 11 0 0 0 12 1Z"/></svg> Portfolio repository</a>
+  <footer class="wrap">
+    <span>Mahammad Ismayilov <span aria-hidden="true">·</span> ADA University</span>
+    <a href="https://github.com/MahammadIsmayilov009/MahammadIsmayilov009.github.io" aria-label="Visit my GitHub profile">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.68-3.75-1.32-3.75-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.75 2.2 3.32 1.56.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.24-5.1 5.51.4.35.75 1.03.75 2.08V22c0 .29.2.63.76.53A11.1 11.1 0 0 0 12 .9Z"/></svg>
+      <span>GitHub</span>
+    </a>
   </footer>
 </body>
 </html>
