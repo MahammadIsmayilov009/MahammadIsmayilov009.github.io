@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Mahammad Ismayilov</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/console.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -14,58 +15,39 @@
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="projects.html" aria-current="page">Projects</a>
+    <button type="button" class="terminal-launch" aria-label="Open navigation console" title="Open console (backtick)">⌘ Console</button>
     </nav>
   </header>
   <main class="wrap" id="main">
     <div class="intro">
       <p class="label">SITE 1101 · Fall 2026</p>
-      <h1>Project <em>notebook.</em></h1>
+      <h1>Project <em>directory.</em></h1>
       <p class="lead">Three team projects, from a single breadboard to a classroom in Lankaran.</p>
     </div>
 
-    <article class="project" id="logic">
-      <div>
-        <p class="label">Digital electronics</p>
-        <h2>Logic Gates</h2>
-        <p>Team 36 built AND, OR, NOT, and XOR gates on breadboards. In our demonstration, when I press one input button, watch the LED turn on. Pressing the other input button should also turn it on. The LED turns off only when both input buttons are released. This shows how an OR gate works: the output is high when at least one input is high.</p>
-        <h3>My personal contribution</h3>
-        <p>I built and explained the OR gate. I showed how each input affects the LED and helped provide footage for the team video.</p>
-        <a class="textlink" href="https://youtu.be/OxZcXes4e-g" target="_blank" rel="noopener">Watch our Logic Gates demonstration ↗</a>
+    <div class="cards">
+        <a id="logic" class="card" href="logic.html" aria-label="Read about the Logic gates project">
+          <div class="thumb"><img src="assets/logic.webp" alt="Breadboard used in our logic gates project" loading="lazy"><span class="project-number">01</span></div>
+          <p class="label">Digital electronics</p>
+          <h3>Logic gates <span aria-hidden="true">↗</span></h3>
+          <p>Building four gates with transistors, buttons and LEDs.</p>
+          <span class="card-link">Open project <span aria-hidden="true">→</span></span>
+        </a>
+        <a id="ai" class="card" href="ai.html" aria-label="Read about the Hour of AI project">
+          <div class="thumb"><img src="assets/class.webp" alt="Our school outreach session in Lankaran" loading="lazy"><span class="project-number">02</span></div>
+          <p class="label">School outreach</p>
+          <h3>Hour of AI <span aria-hidden="true">↗</span></h3>
+          <p>An AI lesson taught from laptops in a school in Lankaran.</p>
+          <span class="card-link">Open project <span aria-hidden="true">→</span></span>
+        </a>
+        <a id="robot" class="card" href="robot.html" aria-label="Read about the LEGO Mindstorms EV3 project">
+          <div class="thumb"><img src="assets/robot.webp" alt="Our LEGO Mindstorms robot" loading="lazy"><span class="project-number">03</span></div>
+          <p class="label">Robotics</p>
+          <h3>LEGO Mindstorms EV3 <span aria-hidden="true">↗</span></h3>
+          <p>Testing a robot on a rectangular tape route.</p>
+          <span class="card-link">Open project <span aria-hidden="true">→</span></span>
+        </a>
       </div>
-      <div class="photos">
-        <img src="assets/logic.webp" alt="Team 36 OR gate circuit and breadboard with input buttons and an LED" loading="lazy">
-        <img src="assets/circuit.webp" alt="Close-up of the logic gate circuit setup used in our demonstration" loading="lazy">
-      </div>
-    </article>
-
-    <article class="project" id="ai">
-      <div>
-        <p class="label">School outreach</p>
-        <h2>Hour of AI</h2>
-        <p>We taught a one-hour AI lesson at Rashid Dadashov School in Sutamurdov, Lankaran. The classroom did not have a projector, so we showed the lesson material on our own laptops. We adapted our plan so the students could still see and take part in the activities.</p>
-        <h3>My personal contribution</h3>
-        <p>I managed the teaching materials. I helped organize the lesson content and made sure we had the resources needed for the class.</p>
-        <a class="textlink" href="https://youtu.be/x-3-xO95mcQ" target="_blank" rel="noopener">Watch our Hour of AI demonstration ↗</a>
-      </div>
-      <div class="photos">
-        <img src="assets/class.webp" alt="Our team teaching the Hour of AI lesson to students in a Lankaran classroom" loading="lazy">
-      </div>
-    </article>
-
-    <article class="project" id="robot">
-      <div>
-        <p class="label">Robotics</p>
-        <h2>LEGO Mindstorms EV3</h2>
-        <p>Our team tested a LEGO Mindstorms EV3 robot on tape-following routes. The complex route gave inconsistent results, so we focused on the rectangular route. We adjusted the robot and tested it again. The robot completed the rectangular route consistently enough to demonstrate its line-following behavior.</p>
-        <h3>My personal contribution</h3>
-        <p>I recorded footage of the tests and explained how we calibrated the color sensor. We adjusted the sensor so it could tell the difference between the tape and the surface around it.</p>
-        <a class="textlink" href="https://youtu.be/xl1BdaiO93A" target="_blank" rel="noopener">Watch our EV3 demonstration ↗</a>
-      </div>
-      <div class="photos">
-        <img src="assets/robot.webp" alt="LEGO Mindstorms EV3 robot tested on a rectangular tape route" loading="lazy">
-        <img src="assets/ev3.webp" alt="Close-up of the EV3 robot hardware and color sensor used for calibration" loading="lazy">
-      </div>
-    </article>
   </main>
   <footer class="wrap">
     <span>Mahammad Ismayilov · ADA University</span>
