@@ -1,17 +1,43 @@
 # Mahammad Ismayilov’s project notebook
 
-My electrical engineering portfolio for SITE 1101 at ADA University, Fall 2026.
+A personal portfolio for SITE 1101 Project 04 at ADA University. The site introduces me as an Electrical Engineering student and presents three course projects in a warm, engineering-lab-notebook style.
 
-[Visit the portfolio](https://mahammadismayilov009.github.io/)
+**Live site:** [mahammadismayilov009.github.io](https://mahammadismayilov009.github.io/)
 
 ## Pages
 
-- `index.html` introduces me and links directly to each project.
-- `projects.html` documents Team 36’s logic gates, our Hour of AI session in Lankaran, and our LEGO Mindstorms EV3 tests. Each entry includes photographs, my contribution, and a demonstration video.
-- `about.html` includes my background and an interactive résumé. Try all four OR gate inputs, light the LED with exactly one switch, and answer two questions to reveal my contributions. Reset to play again.
+- **Home (`index.html`)** — a short introduction, portrait, and three clickable project previews.
+- **About (`about.html`)** — my personal background and the “Power up my résumé” interactive challenges.
+- **Projects (`projects.html`)** — the Logic Gates, Hour of AI, and LEGO Mindstorms EV3 projects, including my contributions, project photos, and demonstration video links.
 
 ## Run locally
 
-Open `index.html` in a browser, or run `python -m http.server 8000` in this folder and visit `http://localhost:8000`. No build or package installation is required.
+This is a static website made with HTML, CSS, and JavaScript. No build tools or package installation are needed.
 
-Shared styles are in `css/style.css`, the challenge logic is in `js/main.js`, and the supplied photographs are in `assets/`. GitHub Pages serves the static site. The site was developed with AI assistance.
+1. Clone or download this repository.
+2. In a terminal, change to the project folder.
+3. Run a local web server:
+
+   ```sh
+   python -m http.server 8000
+   ```
+
+4. Open [http://localhost:8000](http://localhost:8000) in a browser. You can also open `index.html` directly, but a local server is a better way to check the pages and relative asset paths.
+
+## Interactive résumé
+
+The About page includes three short challenges based on the projects:
+
+1. **OR gate:** click switches A and B to try all four input combinations. The output follows OR logic: the LED is on if either input (or both) is on. To complete the challenge, turn on exactly one switch and select **Check circuit**. The page displays both input values and the output as text as well as showing the LED state.
+2. **Hour of AI:** choose how the team showed lesson materials in a classroom without a projector. The correct answer reveals my contribution managing the teaching materials.
+3. **EV3 robot:** choose the sensor used to follow the tape. The correct answer reveals my contribution recording tests and explaining color-sensor calibration.
+
+The progress indicator starts at 0/3 and updates as challenges are completed. Incorrect answers provide a hint. **Reset challenges** clears progress and feedback, turns both switches off, and makes the choices available again. All switches, answer choices, and controls are native buttons and can be operated with a keyboard.
+
+## Project files
+
+- `css/style.css` — shared responsive styles and page layouts.
+- `js/main.js` — interactive résumé behavior on the About page.
+- `assets/` — the portrait and project photographs used by the pages.
+
+The website is published with GitHub Pages from this repository. Project information, images, and video links are kept in the HTML pages.
