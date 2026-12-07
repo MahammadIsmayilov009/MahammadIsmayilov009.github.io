@@ -17,7 +17,7 @@
       <a href="index.html">Home</a>
       <a href="about.html" aria-current="page">About</a>
       <a href="projects.html">Projects</a>
-    <button type="button" class="terminal-launch" aria-label="Open navigation console" title="Open console (backtick)">⌘ Console</button>
+      <button type="button" class="terminal-launch" aria-label="Open navigation console" title="Open console (backtick)">⌘ Console</button>
     </nav>
   </header>
   <main class="wrap" id="main">
@@ -30,8 +30,7 @@
     <section class="lab" aria-labelledby="resume-title">
       <p class="label">Interactive résumé</p>
       <h2 id="resume-title">Power up my résumé.</h2>
-      <p class="lab-intro">Try a quick challenge from each project. Solve it to reveal what I contributed.</p>
-
+      <p class="lab-intro">Solve three small challenges to reveal what I contributed to each project.</p>
       <div class="progress-row">
         <progress id="progress" max="3" value="0" aria-label="Challenges completed">0</progress>
         <span id="score" role="status" aria-live="polite">0/3 completed</span>
@@ -39,21 +38,43 @@
 
       <section class="station" id="logic" aria-labelledby="logic-title">
         <p class="label">01 · Digital electronics</p>
-        <h3 id="logic-title">OR gate: one input is enough</h3>
-        <p>Click switches A and B to explore the circuit. Then turn on the LED using exactly one switch and check your answer.</p>
-        <div class="circuit" aria-label="Interactive OR gate circuit">
+        <h3 id="logic-title">Fix My Circuit</h3>
+        <p class="mystery-prompt">There’s a mystery gate on my breadboard. Try the switches and identify it.</p>
+        <div class="circuit" aria-label="Mystery logic gate circuit">
           <div class="inputs" aria-label="Input switches">
             <button type="button" class="switch" data-input="A" aria-pressed="false" aria-label="Switch A, currently off">A · 0</button>
             <button type="button" class="switch" data-input="B" aria-pressed="false" aria-label="Switch B, currently off">B · 0</button>
           </div>
           <span class="wire" aria-hidden="true"></span>
-          <span class="gate" aria-label="OR gate">OR</span>
+          <span class="gate" id="gate-label" aria-label="Mystery gate">?</span>
           <span class="wire" aria-hidden="true"></span>
-          <output id="led" aria-live="polite" aria-label="LED output">LED off · 0</output>
+          <output id="led" aria-live="polite" aria-label="LED output">LED OFF · 0</output>
         </div>
-        <p class="circuit-state" id="circuit-state" aria-live="polite">Inputs: A = 0, B = 0 · Output: 0 (LED off)</p>
-        <button type="button" class="action-button" id="check">Check circuit</button>
+        <p class="circuit-state" id="circuit-state" aria-live="polite">Inputs: A = 0, B = 0 · Output: 0 (LED OFF)</p>
+        <div class="game-actions">
+          <button type="button" class="action-button" id="record-reading">Record reading</button>
+        </div>
+        <div class="truth-table-wrap">
+          <table class="truth-table" aria-label="Recorded circuit readings">
+            <caption>Readings (each input combination is recorded once)</caption>
+            <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">Output</th></tr></thead>
+            <tbody id="truth-readings"><tr class="empty-reading"><td colspan="3">No readings yet</td></tr></tbody>
+          </table>
+        </div>
         <p class="feedback" id="logic-feedback" aria-live="polite"></p>
+        <fieldset class="gate-guesses" id="gate-guesses">
+          <legend>Which gate is it?</legend>
+          <div class="controls">
+            <button type="button" data-gate-guess="OR">OR</button>
+            <button type="button" data-gate-guess="AND">AND</button>
+            <button type="button" data-gate-guess="XOR">XOR</button>
+          </div>
+        </fieldset>
+        <section class="logic-reveal" id="logic-reveal" hidden aria-live="polite">
+          <img src="assets/logic.webp" alt="The OR gate breadboard circuit I built for Team 36">
+          <p>I built and explained the OR gate for Team 36. In our demonstration, either button could light the LED.</p>
+        </section>
+        <button type="button" class="reset-button play-again" id="play-again" hidden>Play another round</button>
       </section>
 
       <section class="station" id="ai" aria-labelledby="ai-title">
@@ -68,14 +89,13 @@
 
       <section class="station" id="robot" aria-labelledby="robot-title">
         <p class="label">03 · Robotics</p>
-        <h3 id="robot-title">Which sensor helped the EV3 follow the tape?</h3>
+        <h3>Which sensor helped the EV3 follow the tape?</h3>
         <div class="controls" role="group" aria-label="Choose the sensor used for tape following">
           <button type="button" data-choice="color">Color sensor</button>
           <button type="button" data-choice="sound">Sound sensor</button>
         </div>
         <p class="feedback" id="robot-feedback" aria-live="polite"></p>
       </section>
-
       <button type="button" class="reset-button" id="reset">Reset challenges</button>
     </section>
   </main>
