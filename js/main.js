@@ -1,200 +1,254 @@
-const completed = new Set();
-const inputButtons = [...document.querySelectorAll('[data-input]')];
-const led = document.querySelector('#led');
-const circuitState = document.querySelector('#circuit-state');
-const gateLabel = document.querySelector('#gate-label');
-const logicFeedback = document.querySelector('#logic-feedback');
-const readingsBody = document.querySelector('#truth-readings');
-const progress = document.querySelector('#progress');
-const score = document.querySelector('#score');
-
-const gates = ['OR', 'AND', 'XOR'];
-const outputs = {
+// Engineering Field Pass activities.
+const STORAGE_KEY = 'mahammad-engineering-field-pass-v1';
+const GATE_OUTPUTS = {
   OR: (a, b) => a || b,
   AND: (a, b) => a && b,
   XOR: (a, b) => a !== b
 };
-let currentGate = 'OR';
-let readings = new Map();
-let logicSolved = false;
 
-const challenges = {
-  logic: {
-    feedback: logicFeedback,
-    reward: 'I built and explained the OR gate for Team 36.'
-  },
-  ai: {
-    answer: 'laptops',
-    hint: 'Think of something each team member could bring and use at their desk.',
-    feedback: document.querySelector('#ai-feedback'),
-    reward: 'I managed the teaching materials for our AI lesson.'
-  },
-  robot: {
-    answer: 'color',
-    hint: 'Which sensor can detect the difference between the tape and the floor?',
-    feedback: document.querySelector('#robot-feedback'),
-    reward: 'I recorded the EV3 tests and explained how we calibrated its color sensor.'
+function evaluateGate(gate, a, b) {
+  return gate === 'NOT' ? !a : Boolean(GATE_OUTPUTS[gate]?.(a, b));
+}
+
+const stamps = new Set(['circuit', 'classroom', 'robot']);
+let earned = loadProgress();
+const completed = document.querySelector('#completed-pass');
+
+function loadProgress() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    return new Set(Array.isArray(stored) ? stored.filter(stamp => stamps.has(stamp)) : []);
+  } catch {
+    return new Set();
   }
-};
+}
 
-function isInputOn(button) {
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...earned]));
+  } catch {
+    // The activities still work if storage is blocked or unavailable.
+  }
+}
+
+function earnStamp(name) {
+  if (earned.has(name)) return;
+  earned.add(name);
+  saveProgress();
+  renderPass();
+  const stamp = document.querySelector(`#stamp-${name}`);
+  stamp.classList.remove('stamp-pop');
+  requestAnimationFrame(() => stamp.classList.add('stamp-pop'));
+}
+
+function renderPass() {
+  const labels = {
+    circuit: 'Circuit Builder',
+    classroom: 'Classroom Problem Solver',
+    robot: 'Robot Calibrator'
+  };
+  for (const [name, title] of Object.entries(labels)) {
+    const stamp = document.querySelector(`#stamp-${name}`);
+    const active = earned.has(name);
+    stamp.classList.toggle('earned', active);
+    stamp.setAttribute('aria-label', `${title} stamp: ${active ? 'earned' : 'not yet earned'}`);
+    stamp.querySelector('.stamp-icon').textContent = active ? '✓' : '○';
+    document.querySelector(`#${name === 'circuit' ? 'logic' : name}-reveal`).hidden = !active;
+  }
+  document.querySelector('#pass-progress').textContent = `${earned.size} of 3 stamps earned`;
+  completed.hidden = earned.size !== 3;
+}
+
+// Station 1: the OR gate mystery. Each input combination can be recorded once.
+const inputSwitches = [...document.querySelectorAll('[data-input]')];
+const circuitReadings = new Map();
+const led = document.querySelector('#field-led');
+const circuitState = document.querySelector('#circuit-state');
+const logicFeedback = document.querySelector('#logic-feedback');
+const readingsBody = document.querySelector('#truth-readings');
+
+function inputOn(button) {
   return button.getAttribute('aria-pressed') === 'true';
 }
 
-function updateProgress() {
-  if (!progress || !score) return;
-  progress.value = completed.size;
-  score.textContent = `${completed.size}/3 completed`;
-}
-
-function currentInputs() {
-  return inputButtons.map(isInputOn);
-}
-
 function updateCircuit() {
-  if (inputButtons.length !== 2 || !led || !circuitState) return;
-  const [a, b] = currentInputs();
-  const output = Boolean(outputs[currentGate](a, b));
-
-  inputButtons.forEach((button, index) => {
+  const [a, b] = inputSwitches.map(inputOn);
+  const isOn = evaluateGate('OR', a, b);
+  inputSwitches.forEach((button, index) => {
     const name = index === 0 ? 'A' : 'B';
-    const value = isInputOn(button);
-    button.textContent = `${name} · ${Number(value)}`;
-    button.setAttribute('aria-label', `Switch ${name}, currently ${value ? 'on' : 'off'}`);
+    button.textContent = `${name} · ${Number(inputOn(button))}`;
+    button.setAttribute('aria-label', `Switch ${name}, currently ${inputOn(button) ? 'on' : 'off'}`);
   });
-  led.textContent = `LED ${output ? 'ON' : 'OFF'} · ${Number(output)}`;
-  led.classList.toggle('on', output);
-  circuitState.textContent = `Inputs: A = ${Number(a)}, B = ${Number(b)} · Output: ${Number(output)} (LED ${output ? 'ON' : 'OFF'})`;
+  led.textContent = `LED ${isOn ? 'ON' : 'OFF'}`;
+  led.classList.toggle('on', isOn);
+  circuitState.textContent = `Inputs: A = ${Number(a)}, B = ${Number(b)} · LED ${isOn ? 'ON' : 'OFF'}`;
 }
 
 function renderReadings() {
-  if (!readingsBody) return;
   readingsBody.replaceChildren();
-  if (readings.size === 0) {
+  if (circuitReadings.size === 0) {
     const row = document.createElement('tr');
     row.className = 'empty-reading';
-    const cell = document.createElement('td');
-    cell.colSpan = 3;
-    cell.textContent = 'No readings yet';
-    row.append(cell);
+    row.innerHTML = '<td colspan="3">No readings yet</td>';
     readingsBody.append(row);
     return;
   }
-
-  for (const reading of readings.values()) {
+  for (const reading of circuitReadings.values()) {
     const row = document.createElement('tr');
-    [reading.a, reading.b, reading.output].forEach(value => {
+    for (const value of [Number(reading.a), Number(reading.b), reading.output ? 'ON' : 'OFF']) {
       const cell = document.createElement('td');
-      cell.textContent = String(Number(value));
+      cell.textContent = String(value);
       row.append(cell);
-    });
+    }
     readingsBody.append(row);
   }
 }
 
-function recordReading() {
-  const [a, b] = currentInputs();
+inputSwitches.forEach(button => button.addEventListener('click', () => {
+  button.setAttribute('aria-pressed', String(!inputOn(button)));
+  updateCircuit();
+}));
+
+document.querySelector('#record-reading').addEventListener('click', () => {
+  const [a, b] = inputSwitches.map(inputOn);
   const key = `${Number(a)}${Number(b)}`;
-  if (readings.has(key)) {
-    logicFeedback.textContent = `You already recorded A = ${Number(a)}, B = ${Number(b)}. Try a different switch combination.`;
+  if (circuitReadings.has(key)) {
+    logicFeedback.textContent = `You already recorded A = ${Number(a)}, B = ${Number(b)}. Try another combination.`;
     return;
   }
-  readings.set(key, { a, b, output: Boolean(outputs[currentGate](a, b)) });
+  circuitReadings.set(key, { a, b, output: evaluateGate('OR', a, b) });
   renderReadings();
-  logicFeedback.textContent = `Reading recorded: A = ${Number(a)}, B = ${Number(b)}.`;
+  logicFeedback.textContent = 'Reading recorded. Try another input combination.';
+});
+
+function gateHint(guess) {
+  if (guess === 'XOR') return 'Useful experiment: switch both inputs on. Compare that result with a test where only one input is on.';
+  if (guess === 'AND') return 'Useful experiment: switch on just one input. Does that make the LED turn on?';
+  return 'Compare your recorded readings for no inputs, one input, and both inputs.';
 }
 
-function nextGateHint() {
-  const hasBothOn = readings.has('11');
-  const hasOneOn = readings.has('01') || readings.has('10');
-  if (!hasBothOn) return 'Useful next test: turn both A and B on. This can help separate XOR from OR and AND.';
-  if (!hasOneOn) return 'Useful next test: turn on exactly one input. This can help separate AND from OR and XOR.';
-  return 'Compare your recorded 0, 1, and 2 active-input readings. OR, AND, and XOR respond differently.';
-}
-
-function solveLogic() {
-  if (logicSolved) return;
-  logicSolved = true;
-  completed.add('logic');
-  logicFeedback.textContent = 'Correct! I built and explained the OR gate for Team 36. In our demonstration, either button could light the LED.';
-  document.querySelector('#logic-reveal').hidden = false;
-  document.querySelector('#play-again').hidden = false;
-  document.querySelector('#gate-guesses').hidden = true;
-  updateProgress();
-}
-
-function guessGate(guess) {
-  if (logicSolved) return;
-  if (guess === currentGate) {
-    solveLogic();
-    return;
+document.querySelectorAll('[data-gate-guess]').forEach(button => button.addEventListener('click', () => {
+  if (earned.has('circuit')) return;
+  if (button.dataset.gateGuess === 'OR') {
+    logicFeedback.textContent = 'Correct! The hidden gate is OR.';
+    document.querySelector('#gate-guesses').hidden = true;
+    earnStamp('circuit');
+  } else {
+    logicFeedback.textContent = `${button.dataset.gateGuess} is not the gate. ${gateHint(button.dataset.gateGuess)}`;
   }
-  logicFeedback.textContent = `${guess} is not this round’s gate. ${nextGateHint()}`;
-}
+}));
 
-function startAnotherRound() {
-  const otherGates = gates.filter(gate => gate !== currentGate);
-  currentGate = otherGates[Math.floor(Math.random() * otherGates.length)];
-  readings = new Map();
-  gateLabel.textContent = '?';
-  gateLabel.setAttribute('aria-label', 'Mystery gate');
-  logicFeedback.textContent = `New round ready. The gate is different. ${nextGateHint()}`;
-  document.querySelector('#logic-reveal').hidden = true;
-  document.querySelector('#play-again').hidden = true;
-  document.querySelector('#gate-guesses').hidden = false;
-  renderReadings();
-  updateCircuit();
-}
+// Station 2: choose one useful action for each step of the classroom plan.
+const plan = new Map();
+const classroomFeedback = document.querySelector('#classroom-feedback');
+document.querySelectorAll('[data-plan]').forEach(button => button.addEventListener('click', () => {
+  if (earned.has('classroom')) return;
+  const step = button.dataset.step;
+  const previous = plan.get(step);
+  if (previous === button.dataset.plan) {
+    plan.delete(step);
+    button.setAttribute('aria-pressed', 'false');
+  } else {
+    document.querySelectorAll(`[data-step="${step}"]`).forEach(card => card.setAttribute('aria-pressed', 'false'));
+    plan.set(step, button.dataset.plan);
+    button.setAttribute('aria-pressed', 'true');
+  }
+  classroomFeedback.textContent = 'Choose one action for each step to test your plan.';
+  if (plan.size !== 2) return;
+  if (plan.get('1') === 'laptops' && plan.get('2') === 'arrange') {
+    classroomFeedback.textContent = 'That works: laptops let us show the material, and arranging the students helps everyone see and participate.';
+    document.querySelectorAll('[data-plan]').forEach(card => { card.disabled = true; });
+    earnStamp('classroom');
+  } else if (plan.get('1') !== 'laptops') {
+    classroomFeedback.textContent = 'Without opening the lesson on available laptops, students still cannot see the material. Try a way to share the lesson now.';
+  } else {
+    classroomFeedback.textContent = 'The material is on the laptops, but some students may not be able to see or participate. Try arranging the group.';
+  }
+}));
 
-for (const button of inputButtons) {
-  button.addEventListener('click', () => {
-    button.setAttribute('aria-pressed', String(!isInputOn(button)));
-    updateCircuit();
-  });
-}
+// Station 3: test the chosen threshold against known tape and floor samples.
+const threshold = document.querySelector('#threshold');
+const thresholdValue = document.querySelector('#threshold-value');
+const robotFeedback = document.querySelector('#robot-feedback');
+const sensorRows = [...document.querySelectorAll('#sensor-track li')];
+let runToken = 0;
 
-document.querySelector('#record-reading')?.addEventListener('click', recordReading);
-
-document.querySelectorAll('[data-gate-guess]').forEach(button => {
-  button.addEventListener('click', () => guessGate(button.dataset.gateGuess));
+threshold.addEventListener('input', () => {
+  thresholdValue.value = threshold.value;
+  thresholdValue.textContent = threshold.value;
 });
 
-document.querySelector('#play-again')?.addEventListener('click', startAnotherRound);
-
-for (const button of document.querySelectorAll('[data-choice]')) {
-  button.addEventListener('click', () => {
-    const station = button.closest('.station');
-    const challenge = challenges[station?.id];
-    if (!challenge) return;
-    if (button.dataset.choice === challenge.answer) {
-      completed.add(station.id);
-      challenge.feedback.textContent = `Correct! ${challenge.reward}`;
-      updateProgress();
-      station.querySelectorAll('[data-choice]').forEach(choice => { choice.disabled = true; });
-    } else {
-      challenge.feedback.textContent = challenge.hint;
-    }
+document.querySelector('#run-test').addEventListener('click', async event => {
+  if (earned.has('robot')) return;
+  const token = ++runToken;
+  const cut = Number(threshold.value);
+  event.currentTarget.disabled = true;
+  robotFeedback.textContent = 'Testing sensor readings…';
+  sensorRows.forEach(row => {
+    row.classList.remove('reading-now', 'correct-reading', 'wrong-reading');
+    row.querySelector('.reading-result').textContent = 'Waiting';
   });
-}
 
-document.querySelector('#reset')?.addEventListener('click', () => {
-  completed.clear();
-  logicSolved = false;
-  currentGate = 'OR';
-  readings = new Map();
-  inputButtons.forEach(button => button.setAttribute('aria-pressed', 'false'));
-  document.querySelectorAll('[data-choice]').forEach(button => { button.disabled = false; });
-  document.querySelectorAll('.feedback').forEach(feedback => { feedback.textContent = ''; });
-  document.querySelector('#logic-reveal').hidden = true;
-  document.querySelector('#play-again').hidden = true;
-  document.querySelector('#gate-guesses').hidden = false;
-  gateLabel.textContent = '?';
-  gateLabel.setAttribute('aria-label', 'Mystery gate');
-  renderReadings();
-  updateCircuit();
-  updateProgress();
+  const outcomes = [];
+  for (const row of sensorRows) {
+    if (token !== runToken) return;
+    row.classList.add('reading-now');
+    await new Promise(resolve => window.setTimeout(resolve, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 360));
+    if (token !== runToken) return;
+    row.classList.remove('reading-now');
+    const reading = Number(row.dataset.reading);
+    const actual = row.querySelector('.reading-name').textContent.toLowerCase();
+    const predicted = reading <= cut ? 'tape' : 'floor';
+    const correct = predicted === actual;
+    outcomes.push({ reading, actual, predicted, correct });
+    row.classList.add(correct ? 'correct-reading' : 'wrong-reading');
+    row.querySelector('.reading-result').textContent = `Detected ${predicted} · ${correct ? 'correct' : 'wrong'}`;
+    robotFeedback.textContent = `Reading ${reading}: expected ${actual}, detected ${predicted}.`;
+  }
+
+  const failed = outcomes.filter(outcome => !outcome.correct);
+  if (failed.length === 0) {
+    robotFeedback.textContent = `All four readings were classified correctly with threshold ${cut}. Calibration complete!`;
+    earnStamp('robot');
+  } else {
+    const first = failed[0];
+    robotFeedback.textContent = `Reading ${first.reading} should be ${first.actual}, but threshold ${cut} classified it as ${first.predicted}. Adjust the slider and try again.`;
+    event.currentTarget.disabled = false;
+  }
 });
 
-renderReadings();
+document.querySelector('#reset-pass').addEventListener('click', () => {
+  runToken += 1;
+  earned = new Set();
+  circuitReadings.clear();
+  plan.clear();
+  try { localStorage.removeItem(STORAGE_KEY); } catch { /* Storage may be unavailable. */ }
+
+  inputSwitches.forEach(button => button.setAttribute('aria-pressed', 'false'));
+  updateCircuit();
+  renderReadings();
+  logicFeedback.textContent = '';
+  document.querySelector('#gate-guesses').hidden = false;
+  document.querySelectorAll('[data-plan]').forEach(card => {
+    card.disabled = false;
+    card.setAttribute('aria-pressed', 'false');
+  });
+  classroomFeedback.textContent = 'Simulation inspired by our school visit.';
+  threshold.value = '50';
+  thresholdValue.value = '50';
+  thresholdValue.textContent = '50';
+  sensorRows.forEach(row => {
+    row.classList.remove('reading-now', 'correct-reading', 'wrong-reading');
+    row.querySelector('.reading-result').textContent = 'Not tested';
+  });
+  robotFeedback.textContent = 'Simulation inspired by my EV3 sensor calibration work.';
+  document.querySelector('#run-test').disabled = false;
+  document.querySelectorAll('.stamp').forEach(stamp => stamp.classList.remove('stamp-pop'));
+  renderPass();
+});
+
+document.querySelector('#print-pass').addEventListener('click', () => window.print());
+
 updateCircuit();
-updateProgress();
+renderReadings();
+renderPass();

@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Meet Mahammad Ismayilov and try three interactive challenges based on his course projects.">
+  <meta name="description" content="Meet Mahammad Ismayilov and earn three stamps in his interactive Engineering Field Pass.">
+  <meta name="theme-color" content="#07111f">
   <title>About | Mahammad Ismayilov</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
@@ -12,99 +13,150 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap mast">
-    <a href="index.html" class="brand">MI<span>.</span> <small>Mahammad Ismayilov</small></a>
+    <a href="index.html" class="brand" aria-label="MI, home">MI<span>.</span></a>
     <nav aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="about.html" aria-current="page">About</a>
       <a href="projects.html">Projects</a>
-      <button type="button" class="terminal-launch" aria-label="Open navigation console" title="Open console (backtick)">⌘ Console</button>
+      <button type="button" class="terminal-launch" aria-label="Open navigation console" title="Open console with the backtick key">Console</button>
     </nav>
   </header>
+
   <main class="wrap" id="main">
     <section class="intro bio" aria-labelledby="about-title">
       <p class="label">A little about me</p>
       <h1 id="about-title">About <em>me.</em></h1>
-      <p class="lead">I’m an Electrical Engineering student at ADA University. Before university, I trained in judo for five years and competed in Baku and at national championships. These days, I enjoy running and training at the gym. I also like learning by building things with a team.</p>
+      <p class="lead">I study Electrical Engineering at ADA University. I started training in sport at six, practiced judo for five years, and competed in Baku and at national championships. Today I enjoy running and going to the gym.</p>
     </section>
 
-    <section class="lab" aria-labelledby="resume-title">
-      <p class="label">Interactive résumé</p>
-      <h2 id="resume-title">Power up my résumé.</h2>
-      <p class="lab-intro">Solve three small challenges to reveal what I contributed to each project.</p>
-      <div class="progress-row">
-        <progress id="progress" max="3" value="0" aria-label="Challenges completed">0</progress>
-        <span id="score" role="status" aria-live="polite">0/3 completed</span>
+    <section class="field-pass" id="field-pass" aria-labelledby="pass-title">
+      <div class="pass-heading">
+        <div>
+          <p class="label">INTERACTIVE RÉSUMÉ · ADA UNIVERSITY</p>
+          <h2 id="pass-title">Engineering <em>Field Pass.</em></h2>
+          <p class="lead">Try three decisions from my semester and unlock the story behind each one.</p>
+        </div>
+        <p class="pass-progress" id="pass-progress" role="status" aria-live="polite">0 of 3 stamps earned</p>
       </div>
 
-      <section class="station" id="logic" aria-labelledby="logic-title">
-        <p class="label">01 · Digital electronics</p>
-        <h3 id="logic-title">Fix My Circuit</h3>
-        <p class="mystery-prompt">There’s a mystery gate on my breadboard. Try the switches and identify it.</p>
-        <div class="circuit" aria-label="Mystery logic gate circuit">
-          <div class="inputs" aria-label="Input switches">
-            <button type="button" class="switch" data-input="A" aria-pressed="false" aria-label="Switch A, currently off">A · 0</button>
-            <button type="button" class="switch" data-input="B" aria-pressed="false" aria-label="Switch B, currently off">B · 0</button>
+      <section class="stamp-board" aria-label="Engineering Field Pass stamps">
+        <h3>Your field pass</h3>
+        <ol class="stamp-list">
+          <li class="stamp" id="stamp-circuit" aria-label="Circuit Builder stamp: not yet earned"><span class="stamp-icon" aria-hidden="true">○</span><span>Circuit Builder</span><small>STAMP 01</small></li>
+          <li class="stamp" id="stamp-classroom" aria-label="Classroom Problem Solver stamp: not yet earned"><span class="stamp-icon" aria-hidden="true">○</span><span>Classroom Problem Solver</span><small>STAMP 02</small></li>
+          <li class="stamp" id="stamp-robot" aria-label="Robot Calibrator stamp: not yet earned"><span class="stamp-icon" aria-hidden="true">○</span><span>Robot Calibrator</span><small>STAMP 03</small></li>
+        </ol>
+      </section>
+
+      <div class="field-stations">
+        <section class="station" id="station-circuit" aria-labelledby="circuit-title">
+          <p class="label">STATION 1 · DIGITAL ELECTRONICS</p>
+          <h3 id="circuit-title">Mystery Gate</h3>
+          <p class="mystery-prompt">The gate name is hidden. Test the switches, record each input combination once, and use your readings to identify the gate.</p>
+          <div class="circuit" aria-label="Mystery logic gate test circuit">
+            <div class="inputs" aria-label="Input switches">
+              <button type="button" class="switch" data-input="A" aria-pressed="false" aria-label="Switch A, currently off">A · 0</button>
+              <button type="button" class="switch" data-input="B" aria-pressed="false" aria-label="Switch B, currently off">B · 0</button>
+            </div>
+            <span class="wire" aria-hidden="true"></span>
+            <span class="gate" aria-label="Mystery gate">?</span>
+            <span class="wire" aria-hidden="true"></span>
+            <output class="field-led" id="field-led" aria-live="polite" aria-label="LED output">LED OFF</output>
           </div>
-          <span class="wire" aria-hidden="true"></span>
-          <span class="gate" id="gate-label" aria-label="Mystery gate">?</span>
-          <span class="wire" aria-hidden="true"></span>
-          <output id="led" aria-live="polite" aria-label="LED output">LED OFF · 0</output>
-        </div>
-        <p class="circuit-state" id="circuit-state" aria-live="polite">Inputs: A = 0, B = 0 · Output: 0 (LED OFF)</p>
-        <div class="game-actions">
+          <p class="circuit-state" id="circuit-state" aria-live="polite">Inputs: A = 0, B = 0 · LED OFF</p>
           <button type="button" class="action-button" id="record-reading">Record reading</button>
-        </div>
-        <div class="truth-table-wrap">
-          <table class="truth-table" aria-label="Recorded circuit readings">
-            <caption>Readings (each input combination is recorded once)</caption>
-            <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">Output</th></tr></thead>
-            <tbody id="truth-readings"><tr class="empty-reading"><td colspan="3">No readings yet</td></tr></tbody>
-          </table>
-        </div>
-        <p class="feedback" id="logic-feedback" aria-live="polite"></p>
-        <fieldset class="gate-guesses" id="gate-guesses">
-          <legend>Which gate is it?</legend>
-          <div class="controls">
-            <button type="button" data-gate-guess="OR">OR</button>
-            <button type="button" data-gate-guess="AND">AND</button>
-            <button type="button" data-gate-guess="XOR">XOR</button>
+          <div class="truth-table-wrap">
+            <table class="truth-table" aria-label="Your recorded mystery gate readings">
+              <caption>Your observations</caption>
+              <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">LED</th></tr></thead>
+              <tbody id="truth-readings"><tr class="empty-reading"><td colspan="3">No readings yet</td></tr></tbody>
+            </table>
           </div>
-        </fieldset>
-        <section class="logic-reveal" id="logic-reveal" hidden aria-live="polite">
-          <img src="assets/logic.webp" alt="The OR gate breadboard circuit I built for Team 36">
-          <p>I built and explained the OR gate for Team 36. In our demonstration, either button could light the LED.</p>
+          <p class="feedback" id="logic-feedback" role="status" aria-live="polite"></p>
+          <fieldset class="gate-guesses" id="gate-guesses">
+            <legend>Which gate matches your observations?</legend>
+            <div class="controls">
+              <button type="button" data-gate-guess="OR">OR</button>
+              <button type="button" data-gate-guess="AND">AND</button>
+              <button type="button" data-gate-guess="XOR">XOR</button>
+            </div>
+          </fieldset>
+          <div class="station-reward" id="logic-reveal" hidden>
+            <img src="assets/logic.webp" alt="Breadboard circuit for the OR gate I built and explained for Team 36" loading="lazy">
+            <p>I built and explained Team 36’s OR gate.</p>
+          </div>
         </section>
-        <button type="button" class="reset-button play-again" id="play-again" hidden>Play another round</button>
-      </section>
 
-      <section class="station" id="ai" aria-labelledby="ai-title">
-        <p class="label">02 · School outreach</p>
-        <h3 id="ai-title">How did we teach the AI lesson without a projector?</h3>
-        <div class="controls" role="group" aria-label="Choose how we showed the lesson">
-          <button type="button" data-choice="tv">A classroom TV</button>
-          <button type="button" data-choice="laptops">Our own laptops</button>
-        </div>
-        <p class="feedback" id="ai-feedback" aria-live="polite"></p>
-      </section>
+        <section class="station" id="station-classroom" aria-labelledby="classroom-title">
+          <p class="label">STATION 2 · SCHOOL OUTREACH</p>
+          <h3 id="classroom-title">The Projector Is Missing</h3>
+          <p class="scenario">You arrive at the school with your AI lesson ready. The classroom has no projector.</p>
+          <p>Build a two-step plan. Choose one action for each step; you can attempt this station in any order.</p>
+          <div class="plan-step">
+            <h4>Step 1 · Share the lesson</h4>
+            <div class="action-cards" role="group" aria-label="Choose how to share the lesson">
+              <button type="button" class="plan-card" data-plan="laptops" data-step="1" aria-pressed="false">Open the teaching materials on our laptops</button>
+              <button type="button" class="plan-card" data-plan="projector" data-step="1" aria-pressed="false">Keep looking for a projector</button>
+            </div>
+          </div>
+          <div class="plan-step">
+            <h4>Step 2 · Include the students</h4>
+            <div class="action-cards" role="group" aria-label="Choose how to include the students">
+              <button type="button" class="plan-card" data-plan="arrange" data-step="2" aria-pressed="false">Arrange students so everyone can see and participate</button>
+              <button type="button" class="plan-card" data-plan="wait" data-step="2" aria-pressed="false">Wait until a projector becomes available</button>
+            </div>
+          </div>
+          <p class="feedback" id="classroom-feedback" role="status" aria-live="polite">Simulation inspired by our school visit.</p>
+          <div class="station-reward" id="classroom-reveal" hidden>
+            <img src="assets/class.webp" alt="Students and our team during the Hour of AI lesson in Sutamurdov" loading="lazy">
+            <p>I managed the teaching materials. When there was no projector, our team used its own laptops.</p>
+          </div>
+        </section>
 
-      <section class="station" id="robot" aria-labelledby="robot-title">
-        <p class="label">03 · Robotics</p>
-        <h3>Which sensor helped the EV3 follow the tape?</h3>
-        <div class="controls" role="group" aria-label="Choose the sensor used for tape following">
-          <button type="button" data-choice="color">Color sensor</button>
-          <button type="button" data-choice="sound">Sound sensor</button>
-        </div>
-        <p class="feedback" id="robot-feedback" aria-live="polite"></p>
+        <section class="station" id="station-robot" aria-labelledby="robot-title">
+          <p class="label">STATION 3 · ROBOTICS</p>
+          <h3 id="robot-title">Find the Tape</h3>
+          <p>Set a threshold between the dark tape and the light floor. The sensor treats readings at or below the threshold as tape.</p>
+          <div class="calibration-readings" aria-label="Calibration readings">
+            <span>Dark tape <strong>20</strong></span>
+            <span>Light floor <strong>80</strong></span>
+          </div>
+          <label class="threshold-control" for="threshold">Sensor threshold <output id="threshold-value" for="threshold">50</output>
+            <input id="threshold" type="range" min="20" max="80" value="50" step="1">
+          </label>
+          <p class="threshold-note">Move the slider with touch, arrow keys, Home, or End.</p>
+          <button type="button" class="action-button" id="run-test">Run test</button>
+          <ol class="sensor-track" id="sensor-track" aria-label="Sensor test readings">
+            <li data-reading="20"><span class="sensor-marker" aria-hidden="true"></span><span class="reading-name">Tape</span><strong>20</strong><span class="reading-result">Not tested</span></li>
+            <li data-reading="38"><span class="sensor-marker" aria-hidden="true"></span><span class="reading-name">Tape</span><strong>38</strong><span class="reading-result">Not tested</span></li>
+            <li data-reading="62"><span class="sensor-marker" aria-hidden="true"></span><span class="reading-name">Floor</span><strong>62</strong><span class="reading-result">Not tested</span></li>
+            <li data-reading="80"><span class="sensor-marker" aria-hidden="true"></span><span class="reading-name">Floor</span><strong>80</strong><span class="reading-result">Not tested</span></li>
+          </ol>
+          <p class="feedback" id="robot-feedback" role="status" aria-live="polite">Simulation inspired by my EV3 sensor calibration work.</p>
+          <div class="station-reward" id="robot-reveal" hidden>
+            <img src="assets/robot.webp" alt="LEGO Mindstorms EV3 robot used in our tape-following tests" loading="lazy">
+            <p>I recorded our robot tests and explained how we calibrated the color sensor.</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="completed-pass" id="completed-pass" aria-labelledby="completed-title" hidden>
+        <p class="label">ALL STAMPS EARNED · FIELD PASS COMPLETE</p>
+        <h2 id="completed-title">Mahammad Ismayilov — Engineering Field Pass</h2>
+        <ul>
+          <li><strong>Circuit Builder:</strong> I built and explained Team 36’s OR gate.</li>
+          <li><strong>Classroom Problem Solver:</strong> I managed the teaching materials; our team used its own laptops when there was no projector.</li>
+          <li><strong>Robot Calibrator:</strong> I recorded our robot tests and explained how we calibrated the color sensor.</li>
+        </ul>
+        <button type="button" class="action-button" id="print-pass">Print completed pass</button>
       </section>
-      <button type="button" class="reset-button" id="reset">Reset challenges</button>
+      <button type="button" class="reset-button" id="reset-pass">Reset field pass</button>
     </section>
   </main>
+
   <footer class="wrap">
-    <span>Mahammad Ismayilov · ADA University</span>
-    <a href="https://github.com/MahammadIsmayilov009/MahammadIsmayilov009.github.io" aria-label="Visit my GitHub repository">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.1c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.69 1.13 1.69 1.13.98 1.68 2.58 1.19 3.21.91.1-.71.38-1.19.69-1.47-2.44-.28-5.01-1.22-5.01-5.45 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.01 1.13a10.45 10.45 0 0 1 5.48 0c2.09-1.43 3.01-1.13 3.01-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.24-2.57 5.17-5.02 5.44.39.34.74 1.02.74 2.05V21.9c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>
-      <span>GitHub</span>
-    </a>
+    <span>Mahammad Ismayilov <span aria-hidden="true">·</span> ADA University</span>
+    <a href="https://github.com/MahammadIsmayilov009/MahammadIsmayilov009.github.io" aria-label="Visit my GitHub repository"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.68-3.75-1.32-3.75-1.32-.5-1.27-1.22-1.6-1.22-1.6-.99-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.67 2.57 1.19 3.2.91.1-.71.38-1.19.7-1.46-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.42.11-2.96 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.61 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.67.11 2.96.72.78 1.16 1.78 1.16 3 0 4.3-2.62 5.25-5.11 5.52.4.35.75 1.03.75 2.08V22c0 .29.2.63.76.52A11.1 11.1 0 0 0 12 .9Z"/></svg><span>GitHub</span></a>
   </footer>
 </body>
 </html>
