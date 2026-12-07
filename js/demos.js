@@ -1,33 +1,79 @@
+// Small browser simulations shared by the three project pages.
 const demo = document.querySelector('[data-demo]');
-const reading = demo.querySelector('output');
-const value = id => Number(document.getElementById(id).value);
 
-function showLogic() {
-  const gate = document.querySelector('#operation').value;
-  const a = document.querySelector('#a').checked;
-  const b = document.querySelector('#b').checked;
-  document.querySelector('#b').disabled = gate === 'NOT';
-  const results = { OR: a || b, AND: a && b, XOR: a !== b, NOT: !a };
-  const inputs = gate === 'NOT' ? 'A = ' + Number(a) : 'A = ' + Number(a) + ', B = ' + Number(b);
-  reading.textContent = inputs + ' → LED ' + (results[gate] ? 'ON · 1' : 'OFF · 0');
-  reading.classList.toggle('on', results[gate]);
+if (demo) {
+  const reading = demo.querySelector('#reading');
+  const number = id => Number(document.getElementById(id).value);
+
+  function showLogic() {
+    const gate = document.querySelector('#operation').value;
+    const a = document.querySelector('#a').checked;
+    const bInput = document.querySelector('#b');
+    const b = bInput.checked;
+    bInput.disabled = gate === 'NOT';
+
+    const result = {
+      OR: a || b,
+      AND: a && b,
+      XOR: a !== b,
+      NOT: !a
+    }[gate];
+    const inputs = gate === 'NOT'
+      ? `A = ${Number(a)}`
+      : `A = ${Number(a)}, B = ${Number(b)}`;
+    const state = result ? 'ON' : 'OFF';
+    reading.textContent = `${inputs} → LED ${state} · Output ${Number(result)}`;
+    reading.classList.toggle('on', result);
+  }
+
+  function showClassifier() {
+    const dark = number('dark');
+    const bright = number('bright');
+    const sample = number('sample');
+    const darkDistance = Math.abs(sample - dark);
+    const brightDistance = Math.abs(sample - bright);
+
+    let prediction;
+    if (darkDistance === brightDistance) prediction = 'Equal distance: no closer group';
+    else if (darkDistance < brightDistance) prediction = 'Closer to the dark example';
+    else prediction = 'Closer to the bright example';
+
+    reading.textContent = `Sample ${sample} · Distance to dark ${darkDistance} · Distance to bright ${brightDistance} → ${prediction}`;
+    reading.classList.remove('on');
+  }
+
+  function showSensor() {
+    const tape = number('tape');
+    const floor = number('floor');
+    const sensor = number('sensor');
+    const midpoint = (tape + floor) / 2;
+
+    if (tape === floor) {
+      reading.textContent = `Tape ${tape} · Floor ${floor} · Threshold ${midpoint} · Calibration error: tape and floor readings must differ.`;
+      reading.classList.remove('on');
+      return;
+    }
+
+    const tapeDistance = Math.abs(sensor - tape);
+    const floorDistance = Math.abs(sensor - floor);
+    let result;
+    if (sensor === midpoint) result = 'Exactly on the threshold';
+    else if (tapeDistance === floorDistance) result = 'Equal distance from tape and floor';
+    else result = tapeDistance < floorDistance ? 'Closer to tape' : 'Closer to floor';
+
+    reading.textContent = `Tape ${tape} · Floor ${floor} · Sensor ${sensor} · Midpoint threshold ${midpoint} · Distance to tape ${tapeDistance} · Distance to floor ${floorDistance} → ${result}`;
+    reading.classList.toggle('on', result === 'Closer to tape');
+  }
+
+  const render = {
+    logic: showLogic,
+    ai: showClassifier,
+    robot: showSensor
+  }[demo.dataset.demo];
+
+  if (render && reading) {
+    demo.addEventListener('input', render);
+    demo.addEventListener('change', render);
+    render();
+  }
 }
-function showClassifier() {
-  const dark = value('dark'), bright = value('bright'), sample = value('sample');
-  const darkDistance = Math.abs(sample - dark), brightDistance = Math.abs(sample - bright);
-  let prediction = 'Equal distance from both groups';
-  if (darkDistance < brightDistance) prediction = 'Dark group';
-  if (brightDistance < darkDistance) prediction = 'Bright group';
-  reading.textContent = `Examples: ${dark} and ${bright} · Sample: ${sample} → ${prediction}`;
-}
-function showSensor() {
-  const tape = value('tape'), floor = value('floor'), sensor = value('sensor');
-  const midpoint = (tape + floor) / 2;
-  let surface = 'At the boundary';
-  if (tape === floor) surface = 'Choose different tape and floor readings';
-  else if (sensor !== midpoint) surface = Math.abs(sensor - tape) < Math.abs(sensor - floor) ? 'Tape' : 'Floor';
-  reading.textContent = `Tape ${tape} · Floor ${floor} · Threshold ${midpoint} · Sensor ${sensor} → ${surface}`;
-}
-const refresh = { logic: showLogic, ai: showClassifier, robot: showSensor }[demo.dataset.demo];
-demo.addEventListener('input', refresh);
-refresh();
