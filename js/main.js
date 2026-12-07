@@ -1,6 +1,80 @@
-// GitHub Pages repository link is derived from the published URL.
-const repo=document.querySelector('#repo');
-if(location.hostname.endsWith('.github.io')){const owner=location.hostname.split('.')[0];const folder=location.pathname.split('/')[1];repo.href=`https://github.com/${owner}/${folder&&!folder.includes('.')?folder:owner+'.github.io'}`;}
-const challenges=[{q:'When is an OR gate output 1?',a:['Both inputs are 0','At least one input is 1'],correct:1,badge:'Circuit builder — built the OR gate for Team 36.'},{q:'No projector in the classroom. What did our team use?',a:['Our own laptops','A television'],correct:0,badge:'AI outreach — managed lesson materials in Lankaran.'},{q:'What helps the EV3 detect the tape?',a:['A microphone','A color sensor'],correct:1,badge:'Robotics explorer — explained sensor calibration and tape detection.'}];
-const area=document.querySelector('#challenges');
-if(area){let done=new Set();function render(){area.replaceChildren();challenges.forEach((c,i)=>{const el=document.createElement('div');el.className='challenge';const title=document.createElement('h3');title.textContent=c.q;el.append(title);const feedback=document.createElement('p');feedback.setAttribute('aria-live','polite');c.a.forEach((a,j)=>{const b=document.createElement('button');b.textContent=a;b.disabled=done.has(i);b.addEventListener('click',()=>{if(j===c.correct){done.add(i);render();}else feedback.textContent='Try again!';});el.append(b);});if(done.has(i))feedback.textContent='✓ '+c.badge;el.append(feedback);area.append(el);});document.querySelector('#progress').value=done.size;document.querySelector('#score').textContent=`${done.size} / 3 unlocked${done.size===3?' — Journey complete!':''}`;}document.querySelector('#reset').addEventListener('click',()=>{done.clear();render();});render();}
+const completed = new Set();
+const inputs = [...document.querySelectorAll('[data-input]')];
+const led = document.querySelector('#led');
+const progress = document.querySelector('#progress');
+const score = document.querySelector('#score');
+
+const challenges = {
+  logic: { reward: 'I built and explained the OR gate for Team 36.' },
+  ai: {
+    answer: 'laptops',
+    hint: 'Think about what the team could carry into the classroom.',
+    reward: 'I managed the materials for our AI lesson in Lankaran.'
+  },
+  robot: {
+    answer: 'color',
+    hint: 'The sensor had to distinguish the tape from the floor.',
+    reward: 'I filmed the EV3 tests and explained how we calibrated its color sensor.'
+  }
+};
+
+function updateProgress() {
+  progress.value = completed.size;
+  score.textContent = completed.size + ' / 3 unlocked';
+}
+
+function showResult(id, success, hint) {
+  const feedback = document.querySelector('#' + id + ' .feedback');
+  if (success) completed.add(id);
+  feedback.textContent = success ? 'Unlocked! ' + challenges[id].reward : hint;
+  updateProgress();
+}
+
+function activeInputs() {
+  return inputs.filter(button => button.getAttribute('aria-pressed') === 'true').length;
+}
+
+function updateCircuit() {
+  const on = activeInputs() > 0;
+  led.textContent = on ? 'LED on · 1' : 'LED off · 0';
+  led.classList.toggle('on', on);
+  for (const button of inputs) {
+    const active = button.getAttribute('aria-pressed') === 'true';
+    button.textContent = button.dataset.input + (active ? ' · 1' : ' · 0');
+  }
+}
+
+for (const button of inputs) {
+  button.addEventListener('click', () => {
+    const active = button.getAttribute('aria-pressed') === 'true';
+    button.setAttribute('aria-pressed', String(!active));
+    updateCircuit();
+  });
+}
+
+document.querySelector('#check').addEventListener('click', () => {
+  const count = activeInputs();
+  const hint = count === 0 ? 'Both switches are off. Turn one on.' : 'The LED is on. Try leaving just one switch on.';
+  showResult('logic', count === 1, hint);
+});
+
+for (const button of document.querySelectorAll('[data-choice]')) {
+  button.addEventListener('click', () => {
+    const station = button.closest('.station');
+    const challenge = challenges[station.id];
+    const correct = button.dataset.choice === challenge.answer;
+    showResult(station.id, correct, challenge.hint);
+    if (correct) {
+      for (const choice of station.querySelectorAll('button')) choice.disabled = true;
+    }
+  });
+}
+
+document.querySelector('#reset').addEventListener('click', () => {
+  completed.clear();
+  for (const button of inputs) button.setAttribute('aria-pressed', 'false');
+  for (const button of document.querySelectorAll('[data-choice]')) button.disabled = false;
+  for (const feedback of document.querySelectorAll('.feedback')) feedback.textContent = '';
+  updateCircuit();
+  updateProgress();
+});

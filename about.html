@@ -1,1 +1,64 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>About | Mahammad Ismayilov</title><link rel="stylesheet" href="css/style.css"><script src="js/main.js" defer></script></head><body><header><a class="brand" href="index.html">MI<span>.</span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html" aria-current="page">About</a><a href="projects.html">Projects</a></nav></header><main><p class="eyebrow">01 / BACKGROUND</p><h1>About me<span>.</span></h1><p>I study Electrical Engineering at ADA University. Outside university, sport is an important part of my life. I started training at six and practiced judo for five years, competing in Baku and national championships. Today I enjoy gym training and running.</p><p>My coursework has introduced me to breadboard circuits, digital logic, robotics and teamwork. I also enjoy explaining technical ideas to others, as I did during our school outreach project.</p><section class="panel"><p class="eyebrow">INTERACTIVE RESUME / BONUS</p><h2>Engineering Journey</h2><p>Complete three mini challenges to unlock my experience badges.</p><progress id="progress" max="3" value="0"></progress><p id="score" aria-live="polite">0 / 3 unlocked</p><div id="challenges"></div><button id="reset">Reset journey</button></section></main><footer>© 2026 Mahammad Ismayilov · ADA University <a id="repo" href="https://github.com/" aria-label="GitHub repository"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.5 21.4v-2.6c-2.8.6-3.4-1.2-3.4-1.2-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.5 1.2 3.1.9.1-.7.4-1.2.7-1.5-2.3-.3-4.7-1.1-4.7-5.2 0-1.2.4-2.1 1.1-2.9-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1a10.5 10.5 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.7 1.1 2.9 0 4.1-2.4 4.9-4.7 5.2.4.3.7 1 .7 2v3.6A11 11 0 0 0 12 1Z"/></svg> GitHub</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Mahammad Ismayilov</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap mast">
+    <a href="index.html" class="brand">MI<span>.</span> <small>Mahammad Ismayilov</small></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="projects.html">Projects</a>
+    </nav>
+  </header>
+  <main class="wrap" id="main">
+    <div class="intro"><p class="label">Background</p>
+    <h1>About <em>me.</em></h1>
+    <p class="lead">Before I ever wired a breadboard, I trained on a judo mat. I started at six, trained for five years, and competed in Baku and at national championships. These days I run and go to the gym alongside my electrical engineering studies at ADA.</p></div>
+    <section class="lab">
+      <p class="label">Interactive résumé</p>
+      <h2>Power up my résumé.</h2>
+      <p>Try a challenge from each project to reveal what I did on the team.</p>
+      <progress id="progress" max="3" value="0" aria-label="Completed challenges"></progress>
+      <span id="score" role="status">0 / 3 unlocked</span>
+      <section class="station" id="logic">
+        <p class="label">Digital electronics</p><h3>Light the LED with one input.</h3>
+        <p>Toggle the switches to explore the OR gate. Then check your circuit.</p>
+        <div class="circuit">
+          <div class="inputs"><button type="button" data-input="A" aria-pressed="false">A · 0</button>
+          <button type="button" data-input="B" aria-pressed="false">B · 0</button></div>
+          <span class="gate">OR</span><output id="led" aria-live="polite">LED off · 0</output>
+        </div>
+        <button type="button" id="check">Check circuit</button>
+        <p class="feedback" aria-live="polite"></p>
+      </section><section class="station" id="ai">
+      <p class="label">School outreach</p>
+      <h3>How did we show the AI lesson without a projector?</h3>
+      <div class="controls">
+        <button type="button" data-choice="screen">A classroom TV</button>
+        <button type="button" data-choice="laptops">Our own laptops</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+    </section><section class="station" id="robot">
+      <p class="label">Robotics</p>
+      <h3>Which sensor helped our EV3 follow the tape?</h3>
+      <div class="controls">
+        <button type="button" data-choice="color">Color sensor</button>
+        <button type="button" data-choice="sound">Sound sensor</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+    </section>
+      <button type="button" id="reset">Reset challenges</button>
+    </section>
+  </main>
+  <footer class="wrap"><span>Mahammad Ismayilov · ADA University</span>
+    <a href="https://github.com/MahammadIsmayilov009/MahammadIsmayilov009.github.io"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.5 21.4v-2.6c-2.8.6-3.4-1.2-3.4-1.2-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.5 1.2 3.1.9.1-.7.4-1.2.7-1.5-2.3-.3-4.7-1.1-4.7-5.2 0-1.2.4-2.1 1.1-2.9-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1a10.5 10.5 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.7 1.1 2.9 0 4.1-2.4 4.9-4.7 5.2.4.3.7 1 .7 2v3.6A11 11 0 0 0 12 1Z"/></svg> Portfolio repository</a>
+  </footer>
+</body>
+</html>
