@@ -41,3 +41,7 @@ The progress indicator starts at 0/3 and updates as challenges are completed. In
 - `assets/` — the portrait and project photographs used by the pages.
 
 The website is published with GitHub Pages from this repository. Project information, images, and video links are kept in the HTML pages.
+
+## Interactive project pages
+
+Open a project card to test four logic gates, train a two-example brightness classifier, or explore an EV3 sensor threshold. These are browser simulations accompanying the project descriptions and team videos. Use **Console** in the navigation (or the backtick key) and enter a destination such as `go logic`. The console also provides clickable shortcuts. Escape closes it.
