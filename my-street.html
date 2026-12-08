@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Explore Mahammad Ismayilov's story along My Street, a small illustrated Baku street with five places from his life as an Electrical Engineering student.">
+  <title>My Street | Mahammad Ismayilov</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/my-street.css">
+  <script src="js/console.js" defer></script>
+  <script src="js/my-street.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap mast">
+    <a href="index.html" class="brand" aria-label="MI, home">MI<span>.</span></a>
+    <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><button type="button" class="terminal-launch" aria-label="Open navigation console" title="Open console with the backtick key">Console</button></nav>
+  </header>
+  <main class="wrap my-street-page" id="main">
+    <a class="back" href="index.html">← Home</a>
+    <section class="street-intro" aria-labelledby="street-title">
+      <div><p class="label">A SMALL WORLD IN BAKU · INTERACTIVE STORY</p><h1 id="street-title">My <em>Street.</em></h1><p class="lead">Choose a place. I’ll meet you at the door.</p></div>
+      <p class="street-instruction">Choose any building. I’ll walk there and open the door for you.</p>
+    </section>
+    <section class="street-scene-wrap" aria-label="Illustrated street in Baku">
+      <div class="street-scene" id="street-scene">
+        <div class="scene-sun" aria-hidden="true"></div><div class="scene-cloud cloud-a" aria-hidden="true"></div><div class="scene-cloud cloud-b" aria-hidden="true"></div>
+        <div class="cityline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="street-ground" aria-hidden="true"><div class="sidewalk"></div><div class="road"><span></span></div></div>
+        <div class="buildings" role="group" aria-label="Choose a place to visit">
+          <button class="street-building ada" type="button" data-place="ada" aria-label="Visit ADA University"><span class="building-art"><i class="campus-roof"></i><i class="campus-face"><b></b><b></b><b></b><b></b></i><i class="campus-steps"></i></span><span class="building-label">ADA University</span></button>
+          <button class="street-building judo" type="button" data-place="judo" aria-label="Visit Judo Club"><span class="building-art"><i class="awning"></i><i class="window judo-window"><b class="mat"></b><b class="belt"></b></i><i class="door"></i></span><span class="building-label">Judo Club</span></button>
+          <button class="street-building robotics" type="button" data-place="robotics" aria-label="Visit Robotics Lab"><span class="building-art"><i class="awning"></i><i class="window robot-window"><b class="robot-art"><i></i><i></i></b></i><i class="door"></i></span><span class="building-label">Robotics Lab</span></button>
+          <button class="street-building logic" type="button" data-place="logic" aria-label="Visit Logic Gates Lab"><span class="building-art"><i class="awning"></i><i class="window logic-window"><b class="led-art"></b><b class="circuit-art"></b></i><i class="door"></i></span><span class="building-label">Logic Gates Lab</span></button>
+          <button class="street-building school" type="button" data-place="school" aria-label="Visit Rashid Dadashov School, Sutamurdov, Lankaran"><span class="building-art"><i class="school-roof"></i><i class="school-sign">RASHID DADASHOV<br>SCHOOL</i><i class="class-windows"><b></b><b></b><b></b></i><i class="door"></i></span><span class="building-label">Rashid Dadashov School</span><span class="building-place">Sutamurdov, Lankaran</span></button>
+        </div>
+        <div class="street-character" id="street-character" aria-label="Mahammad, a student" role="img"><span class="char-shadow"></span><span class="char-head"></span><span class="char-body"></span><span class="char-pack"></span><span class="char-leg leg-one"></span><span class="char-leg leg-two"></span></div>
+        <p class="street-status" id="street-status" role="status" aria-live="polite">Mahammad is ready to explore.</p>
+      </div>
+      <nav class="street-index" aria-label="Jump to a place"><span class="label">PLACES ON THIS STREET</span><button type="button" data-place="ada">ADA University</button><button type="button" data-place="judo">Judo Club</button><button type="button" data-place="robotics">Robotics Lab</button><button type="button" data-place="logic">Logic Gates Lab</button><button type="button" data-place="school">Rashid Dadashov School</button></nav>
+    </section>
+    <section class="street-panel" id="place-panel" aria-labelledby="place-title" hidden><button class="street-back" type="button" id="back-to-street">← Back to the street</button><div class="place-content" id="place-content"></div></section>
+    <section class="street-guide" aria-labelledby="guide-title"><p class="label">FIVE PLACES · YOUR CHOICE</p><h2 id="guide-title">A little world in Baku.</h2><p>Choose any door above, or use the place list to jump straight to a story.</p></section>
+  </main>
+  <footer class="wrap"><span>Mahammad Ismayilov · ADA University</span><a href="https://github.com/MahammadIsmayilov009/MahammadIsmayilov009.github.io" aria-label="Visit my GitHub repository">GitHub</a></footer>
+</body>
+</html>
