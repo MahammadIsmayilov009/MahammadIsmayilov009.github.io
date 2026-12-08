@@ -1,0 +1,359 @@
+:root {
+  --limestone: #f3ead7;
+  --limestone-light: #fffaf0;
+  --caspian-teal: #123f4a;
+  --burnt-orange: #c85f32;
+  --ink-dark: #272820;
+  --sunset-gold: #efbe73;
+  --terracotta: #b56a4b;
+}
+
+:root { color-scheme: light; }
+
+body {
+  background: var(--limestone) !important;
+  background-image: radial-gradient(circle at 18% 12%, rgba(239,190,115,.18), transparent 24rem) !important;
+  color: var(--ink-dark) !important;
+}
+
+.wrap { width: min(1180px, calc(100% - 48px)); }
+
+.mast {
+  border-bottom-color: rgba(18,63,74,.18);
+}
+
+.brand,
+.brand span,
+.mast nav a,
+.mast nav a[aria-current="page"] {
+  color: var(--caspian-teal);
+}
+
+.brand span,
+.accent,
+.label,
+.all-projects,
+.back,
+.textlink,
+.card-link,
+footer a {
+  color: var(--burnt-orange) !important;
+}
+
+.mast nav a { color: var(--caspian-teal); }
+.mast nav a:hover,
+.mast nav a[aria-current="page"] { color: #091f25; }
+.mast nav a[aria-current="page"] { box-shadow: inset 0 -3px var(--burnt-orange); }
+
+.terminal-launch {
+  border-color: var(--caspian-teal);
+  background: transparent;
+  color: var(--caspian-teal);
+}
+
+h1, h2, h3,
+.hero h1,
+.project h1,
+.pass-heading h2,
+.completed-pass h2,
+.street-intro h1 {
+  color: var(--caspian-teal);
+}
+
+.lead,
+.hero .lead,
+.project p,
+.card-copy > p:not(.label),
+.station > p:not(.label),
+.station .scenario,
+.workbench-heading p:last-child,
+.street-instruction,
+.street-guide p:last-child,
+.demo p,
+footer {
+  color: #4a4b43 !important;
+}
+
+.label {
+  font-weight: 850;
+  letter-spacing: .13em;
+}
+
+.hero {
+  position: relative;
+  min-height: 610px;
+  grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr);
+  gap: clamp(2rem, 6vw, 5.5rem);
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+}
+
+.hero-copy { position: relative; z-index: 3; }
+.hero h1 {
+  max-width: 9ch;
+  margin: .7rem 0 1rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: clamp(3.7rem, 7.2vw, 6.6rem);
+  line-height: .92;
+  letter-spacing: -.055em;
+}
+
+.hero .lead { max-width: 38rem; }
+.hero .label { color: var(--burnt-orange); }
+
+.hero-actions { align-items: center; }
+
+.btn-primary {
+  background: var(--burnt-orange);
+  color: #fffaf0;
+  border-radius: 0;
+  box-shadow: 5px 5px 0 rgba(18,63,74,.16);
+}
+.btn-primary:hover { background: #a94d29; }
+
+.btn-secondary {
+  border: 0;
+  background: transparent;
+  color: var(--caspian-teal);
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+
+.baku-street-sign {
+  max-width: 420px;
+  width: 100%;
+  min-height: 64px;
+  margin-top: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .9rem 1.15rem;
+  background: var(--caspian-teal);
+  color: #fffaf0;
+  border: 3px solid #092e36;
+  border-radius: 3px;
+  box-shadow: 7px 7px 0 rgba(184,106,75,.28);
+  text-decoration: none;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.18rem;
+  font-weight: 700;
+}
+
+.baku-street-sign span:last-child {
+  display: inline-block;
+  transition: transform .18s ease;
+  font-family: system-ui, sans-serif;
+  font-size: 1.35rem;
+}
+.baku-street-sign:hover span:last-child,
+.baku-street-sign:focus-visible span:last-child { transform: translateX(7px); }
+
+.portrait {
+  min-height: 500px;
+  max-width: 470px;
+  overflow: hidden;
+  justify-self: end;
+  padding: 12px;
+  border: 1px solid rgba(18,63,74,.42);
+  border-radius: 2px;
+  background: #fffaf0;
+  box-shadow: 16px 18px 0 rgba(181,106,75,.19);
+}
+.portrait img {
+  height: 430px;
+  object-position: center 22%;
+  border-radius: 1px;
+  filter: saturate(.82) contrast(.96);
+}
+.portrait figcaption {
+  color: var(--ink-dark);
+}
+.portrait figcaption strong { color: var(--caspian-teal); }
+.portrait figcaption span { color: #68685f; }
+
+.baku-scenery {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  bottom: 5.5rem;
+  width: min(48%, 520px);
+  height: 350px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .72;
+  background:
+    linear-gradient(165deg, transparent 0 63%, rgba(239,190,115,.42) 63% 100%),
+    linear-gradient(to bottom, transparent 0 68%, #b56a4b 68% 100%);
+}
+.baku-scenery::before {
+  content: "";
+  position: absolute;
+  left: -4%;
+  right: 0;
+  bottom: 0;
+  height: 43%;
+  background:
+    linear-gradient(90deg, #d4ad7e 0 21%, transparent 21% 23%, #e8d5b3 23% 47%, transparent 47% 49%, #c99a70 49% 72%, transparent 72% 74%, #e2c79e 74% 100%);
+  clip-path: polygon(0 22%, 16% 22%, 16% 5%, 30% 5%, 30% 19%, 44% 19%, 44% 0, 62% 0, 62% 16%, 78% 16%, 78% 8%, 100% 8%, 100% 100%, 0 100%);
+}
+.baku-scenery::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  bottom: 3%;
+  width: 76%;
+  height: 28%;
+  background: repeating-linear-gradient(90deg, transparent 0 22px, #123f4a 23px 29px, transparent 30px 54px);
+  opacity: .42;
+}
+
+.work { border-top-color: rgba(18,63,74,.18); }
+.sectionhead h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--caspian-teal);
+}
+
+.cards { gap: 1.35rem; }
+.card {
+  border: 1px solid rgba(18,63,74,.22);
+  border-radius: 2px;
+  background: var(--limestone-light);
+  box-shadow: 8px 8px 0 rgba(18,63,74,.08);
+}
+.card:hover {
+  transform: rotate(-.35deg) translateY(-5px);
+  border-color: var(--burnt-orange);
+  box-shadow: 10px 12px 0 rgba(181,106,75,.17);
+}
+.thumb {
+  aspect-ratio: 1.35;
+  background: #d9c79e;
+  border-bottom: 1px solid rgba(18,63,74,.16);
+}
+.thumb img { filter: saturate(.82) contrast(.98); }
+.project-number {
+  background: var(--limestone-light);
+  color: var(--caspian-teal);
+  border: 1px solid var(--caspian-teal);
+}
+.card-copy { padding: 1.1rem 1.15rem 1.2rem; }
+.card h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--caspian-teal);
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+}
+.card-copy > p:not(.label) { min-height: 3.4em; }
+.card-link { border-top-color: rgba(18,63,74,.16); }
+
+footer {
+  border-top-color: rgba(18,63,74,.18);
+}
+
+.intro,
+.project,
+.field-pass,
+.demo,
+.lab,
+.completed-pass,
+.street-panel {
+  background: transparent;
+}
+
+.project,
+.demo,
+.field-pass,
+.completed-pass,
+.street-panel {
+  border-color: rgba(18,63,74,.22);
+}
+
+.project p,
+.station-reward p,
+.completed-pass ul,
+.photos img,
+.demo {
+  color: var(--ink-dark);
+}
+
+.demo,
+.field-pass,
+.completed-pass,
+.station,
+.algorithm-console,
+.workbench-desk,
+.street-panel {
+  background: rgba(255,250,240,.68) !important;
+  border-color: rgba(18,63,74,.28) !important;
+}
+
+.field-led.off,
+.field-led {
+  background: #eee5d3;
+  color: #34372f;
+  border-color: #777764;
+}
+.field-led.on {
+  background: #fff2b9;
+  color: #243f30;
+  border-color: #3a7551;
+}
+.field-led.on::before { background: #55a96f; }
+
+.pass-progress,
+.stamp-board,
+.truth-table,
+.completed-pass,
+.circuit,
+.station-reward {
+  background: rgba(255,250,240,.8);
+}
+
+button,
+.action-button,
+.plan-card,
+.workbench-object,
+.switch {
+  border-color: var(--caspian-teal);
+  background: var(--limestone-light);
+  color: var(--caspian-teal);
+}
+button:hover,
+button[aria-pressed="true"],
+.action-button:hover,
+.plan-card[aria-pressed="true"] {
+  background: #dce6df;
+}
+
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 36px); }
+  .hero {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+  }
+  .hero h1 { font-size: clamp(3.35rem, 16vw, 5.4rem); }
+  .baku-scenery { display: none; }
+  .portrait {
+    width: 100%;
+    max-width: 520px;
+    min-height: 0;
+    justify-self: start;
+  }
+  .portrait img { height: min(112vw, 480px); }
+  .cards { grid-template-columns: 1fr; }
+  .card { display: grid; grid-template-columns: minmax(125px,.82fr) 1.18fr; }
+}
+
+@media (max-width: 480px) {
+  .wrap { width: calc(100% - 32px); }
+  .mast nav { justify-content: flex-start; }
+  .hero { padding-top: 2.3rem; }
+  .hero h1 { font-size: clamp(3.05rem, 15.5vw, 4.5rem); }
+  .baku-street-sign { min-height: 58px; }
+  .card { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .baku-street-sign span:last-child { transition: none; }
+}
