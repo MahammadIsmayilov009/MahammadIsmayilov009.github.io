@@ -15,69 +15,34 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap mast">
     <a href="index.html" class="brand" aria-label="MI, home">MI<span>.</span></a>
-    <nav aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
-      <button type="button" class="terminal-launch" aria-label="Open navigation console" title="Open console with the backtick key">Console</button>
-    </nav>
+    <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><button type="button" class="terminal-launch" aria-label="Open navigation console" title="Open console with the backtick key">Console</button></nav>
   </header>
   <main class="wrap my-street-page" id="main">
-    <a class="back" href="about.html">← About</a>
+    <a class="back" href="index.html">← Home</a>
     <section class="street-intro" aria-labelledby="street-title">
       <div><p class="label">A SMALL WORLD IN BAKU · INTERACTIVE STORY</p><h1 id="street-title">My <em>Street.</em></h1><p class="lead">Choose a place. I’ll meet you at the door.</p></div>
-      <p class="street-instruction">Tap or click a building to visit. You can explore any place in any order.</p>
+      <p class="street-instruction">Choose any building. I’ll walk there and open the door for you.</p>
     </section>
-
     <section class="street-scene-wrap" aria-label="Illustrated street in Baku">
       <div class="street-scene" id="street-scene">
-        <div class="street-sky" aria-hidden="true"><span class="sun"></span><span class="cloud cloud-one"></span><span class="cloud cloud-two"></span><span class="city-silhouette"></span></div>
-        <div class="street-sidewalk" aria-hidden="true"></div>
-        <div class="street-road" aria-hidden="true"><span class="road-dashes"></span></div>
-        <svg class="street-route" viewBox="0 0 1000 390" preserveAspectRatio="none" aria-hidden="true"><path d="M78 310 H925"/></svg>
-        <div class="street-locations" role="group" aria-label="Choose one of five places to visit">
-          <button type="button" class="street-building ada-building" data-place="ada" aria-label="Visit ADA University">
-            <span class="building-art" aria-hidden="true"><span class="campus-roof"></span><span class="campus-columns"><i></i><i></i><i></i><i></i><i></i></span><span class="campus-steps"></span><span class="campus-door"></span><span class="campus-sign">ADA</span></span>
-            <span class="building-label">ADA University</span><span class="building-pin" aria-hidden="true">1</span>
-          </button>
-          <button type="button" class="street-building judo-building" data-place="judo" aria-label="Visit the Judo Club">
-            <span class="building-art" aria-hidden="true"><span class="shop-awning"></span><span class="judo-window"><i class="mat-mark"></i><i class="belt-mark"></i></span><span class="shop-door"></span><span class="judo-sign">JUDO CLUB</span></span>
-            <span class="building-label">Judo Club</span><span class="building-pin" aria-hidden="true">2</span>
-          </button>
-          <button type="button" class="street-building robotics-building" data-place="robotics" aria-label="Visit the Robotics Lab">
-            <span class="building-art" aria-hidden="true"><span class="shop-awning"></span><span class="robot-window"><i class="toy-robot"><b></b><em></em><em></em></i></span><span class="shop-door"></span><span class="robotics-sign">ROBOTICS LAB</span></span>
-            <span class="building-label">Robotics Lab</span><span class="building-pin" aria-hidden="true">3</span>
-          </button>
-          <button type="button" class="street-building logic-building" data-place="logic" aria-label="Visit the Logic Gates Lab">
-            <span class="building-art" aria-hidden="true"><span class="shop-awning"></span><span class="logic-window"><i class="lamp-glow"></i><i class="circuit-line"></i></span><span class="shop-door"></span><span class="logic-sign">LOGIC LAB</span></span>
-            <span class="building-label">Logic Gates Lab</span><span class="building-pin" aria-hidden="true">4</span>
-          </button>
-          <button type="button" class="street-building school-building" data-place="school" aria-label="Visit Rashid Dadashov School in Sutamurdov, Lankaran">
-            <span class="building-art" aria-hidden="true"><span class="school-roof"></span><span class="school-sign">RASHID DADASHOV<br>SCHOOL</span><span class="school-windows"><i></i><i></i><i></i></span><span class="school-door"></span><span class="classroom-window"><i></i><b></b></span></span>
-            <span class="building-label">Rashid Dadashov School</span><span class="building-place">Sutamurdov, Lankaran</span><span class="building-pin" aria-hidden="true">5</span>
-          </button>
+        <div class="scene-sun" aria-hidden="true"></div><div class="scene-cloud cloud-a" aria-hidden="true"></div><div class="scene-cloud cloud-b" aria-hidden="true"></div>
+        <div class="cityline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="street-ground" aria-hidden="true"><div class="sidewalk"></div><div class="road"><span></span></div></div>
+        <div class="buildings" role="group" aria-label="Choose a place to visit">
+          <button class="street-building ada" type="button" data-place="ada" aria-label="Visit ADA University"><span class="building-art"><i class="campus-roof"></i><i class="campus-face"><b></b><b></b><b></b><b></b></i><i class="campus-steps"></i></span><span class="building-label">ADA University</span></button>
+          <button class="street-building judo" type="button" data-place="judo" aria-label="Visit Judo Club"><span class="building-art"><i class="awning"></i><i class="window judo-window"><b class="mat"></b><b class="belt"></b></i><i class="door"></i></span><span class="building-label">Judo Club</span></button>
+          <button class="street-building robotics" type="button" data-place="robotics" aria-label="Visit Robotics Lab"><span class="building-art"><i class="awning"></i><i class="window robot-window"><b class="robot-art"><i></i><i></i></b></i><i class="door"></i></span><span class="building-label">Robotics Lab</span></button>
+          <button class="street-building logic" type="button" data-place="logic" aria-label="Visit Logic Gates Lab"><span class="building-art"><i class="awning"></i><i class="window logic-window"><b class="led-art"></b><b class="circuit-art"></b></i><i class="door"></i></span><span class="building-label">Logic Gates Lab</span></button>
+          <button class="street-building school" type="button" data-place="school" aria-label="Visit Rashid Dadashov School, Sutamurdov, Lankaran"><span class="building-art"><i class="school-roof"></i><i class="school-sign">RASHID DADASHOV<br>SCHOOL</i><i class="class-windows"><b></b><b></b><b></b></i><i class="door"></i></span><span class="building-label">Rashid Dadashov School</span><span class="building-place">Sutamurdov, Lankaran</span></button>
         </div>
-        <div class="street-character" id="street-character" aria-label="Mahammad, the student character" role="img"><span class="character-shadow"></span><span class="character-body"><i class="character-hair"></i><i class="character-face"></i><i class="character-shirt"></i><i class="character-bag"></i><i class="character-leg leg-left"></i><i class="character-leg leg-right"></i></span></div>
+        <div class="street-character" id="street-character" aria-label="Mahammad, a student" role="img"><span class="char-shadow"></span><span class="char-head"></span><span class="char-body"></span><span class="char-pack"></span><span class="char-leg leg-one"></span><span class="char-leg leg-two"></span></div>
         <p class="street-status" id="street-status" role="status" aria-live="polite">Mahammad is ready to explore.</p>
       </div>
-      <nav class="street-index" aria-label="Jump to a place"><span class="label">PLACES ON THIS STREET</span><a href="#street-title" data-jump="ada">ADA University</a><a href="#street-title" data-jump="judo">Judo Club</a><a href="#street-title" data-jump="robotics">Robotics Lab</a><a href="#street-title" data-jump="logic">Logic Gates Lab</a><a href="#street-title" data-jump="school">Rashid Dadashov School</a></nav>
+      <nav class="street-index" aria-label="Jump to a place"><span class="label">PLACES ON THIS STREET</span><button type="button" data-place="ada">ADA University</button><button type="button" data-place="judo">Judo Club</button><button type="button" data-place="robotics">Robotics Lab</button><button type="button" data-place="logic">Logic Gates Lab</button><button type="button" data-place="school">Rashid Dadashov School</button></nav>
     </section>
-
-    <section class="street-panel" id="place-panel" aria-live="polite" aria-labelledby="place-title" hidden>
-      <button class="street-back" type="button" id="back-to-street">← Back to the street</button>
-      <div class="place-content" id="place-content"></div>
-    </section>
-    <section class="street-guide" aria-labelledby="street-guide-title">
-      <p class="label">READ THE STORIES</p><h2 id="street-guide-title">Five places, one small world.</h2>
-      <div class="street-guide-grid">
-        <article><h3>ADA University</h3><p>I’m Mahammad Ismayilov, an Electrical Engineering student at ADA University in Baku. In SITE 1101, I worked with my team on logic gates, a school outreach lesson, and a tape-following robot.</p></article>
-        <article><h3>Judo Club</h3><p>I started training at six and practiced judo for five years. I competed in Baku and at national championships. These days, I run and go to the gym.</p></article>
-        <article><h3>Robotics Lab</h3><p>I recorded our robot tests and explained how we calibrated the color sensor to distinguish the tape from the floor. The complex route gave inconsistent results, so our team focused on the rectangle.</p><a href="robot.html">Explore the real EV3 project →</a></article>
-        <article><h3>Logic Gates Lab</h3><p>I built and explained the OR gate for Team 36. Either input could light the LED.</p><a href="logic.html">Try the Logic Gates project →</a></article>
-        <article><h3>Rashid Dadashov School</h3><p>We taught a one-hour AI lesson at Rashid Dadashov School. I managed the teaching materials. The classroom had no projector, so we used our own laptops to show the lesson.</p><a href="https://www.youtube.com/watch?v=x-3-xO95mcQ" target="_blank" rel="noopener">Watch our school visit →</a></article>
-      </div>
-    </section>
+    <section class="street-panel" id="place-panel" aria-labelledby="place-title" hidden><button class="street-back" type="button" id="back-to-street">← Back to the street</button><div class="place-content" id="place-content"></div></section>
+    <section class="street-guide" aria-labelledby="guide-title"><p class="label">FIVE PLACES · YOUR CHOICE</p><h2 id="guide-title">A little world in Baku.</h2><p>Choose any door above, or use the place list to jump straight to a story.</p></section>
   </main>
-  <footer class="wrap"><span>Mahammad Ismayilov · ADA University</span><a href="https://github.com/MahammadIsmayilov009/MahammadIsmayilov009.github.io" aria-label="Visit my GitHub repository"><span>GitHub</span></a></footer>
+  <footer class="wrap"><span>Mahammad Ismayilov · ADA University</span><a href="https://github.com/MahammadIsmayilov009/MahammadIsmayilov009.github.io" aria-label="Visit my GitHub repository">GitHub</a></footer>
 </body>
 </html>
