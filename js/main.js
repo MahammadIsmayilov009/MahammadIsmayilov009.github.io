@@ -11,6 +11,10 @@ function evaluateGate(gate, a, b) {
 }
 
 const stamps = new Set(['circuit', 'classroom', 'robot']);
+const workbench = document.querySelector('#semester-workbench');
+const workbenchButtons = [...document.querySelectorAll('[data-workbench]')];
+const stations = [...document.querySelectorAll('.field-stations .station')];
+let activeStation = null;
 let earned = loadProgress();
 const completed = document.querySelector('#completed-pass');
 
@@ -31,14 +35,24 @@ function saveProgress() {
   }
 }
 
-function earnStamp(name) {
-  if (earned.has(name)) return;
-  earned.add(name);
-  saveProgress();
-  renderPass();
-  const stamp = document.querySelector(`#stamp-${name}`);
-  stamp.classList.remove('stamp-pop');
-  requestAnimationFrame(() => stamp.classList.add('stamp-pop'));
+function openStation(name, { focus = true } = {}) {
+  if (!stamps.has(name)) return;
+  activeStation = name;
+  stations.forEach(station => { station.hidden = station.id !== `station-${name}`; });
+  if (focus) {
+    const heading = document.querySelector(`#${name === 'circuit' ? 'circuit' : name === 'classroom' ? 'classroom' : 'robot'}-title`);
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' });
+  }
+}
+
+function returnToWorkbench(name = activeStation, { focus = true } = {}) {
+  stations.forEach(station => { station.hidden = true; });
+  activeStation = null;
+  if (focus) {
+    const button = workbenchButtons.find(item => item.dataset.workbench === name);
+    (button || document.querySelector('#workbench-title'))?.focus({ preventScroll: true });
+  }
 }
 
 function renderPass() {
@@ -54,10 +68,28 @@ function renderPass() {
     stamp.setAttribute('aria-label', `${title} stamp: ${active ? 'earned' : 'not yet earned'}`);
     stamp.querySelector('.stamp-icon').textContent = active ? '✓' : '○';
     document.querySelector(`#${name === 'circuit' ? 'logic' : name}-reveal`).hidden = !active;
+    const button = workbenchButtons.find(item => item.dataset.workbench === name);
+    button?.classList.toggle('object-complete', active);
+    button?.setAttribute('aria-label', active ? `Reopen ${title} challenge and project photo` : `Open the ${title} challenge`);
+    const status = document.querySelector(`[data-stamp-status="${name}"]`);
+    if (status) status.textContent = active ? 'STAMP EARNED · View photo' : 'Challenge ready';
   }
   document.querySelector('#pass-progress').textContent = `${earned.size} of 3 stamps earned`;
   completed.hidden = earned.size !== 3;
 }
+
+function earnStamp(name) {
+  if (earned.has(name)) return;
+  earned.add(name);
+  saveProgress();
+  renderPass();
+  const stamp = document.querySelector(`#stamp-${name}`);
+  stamp.classList.remove('stamp-pop');
+  requestAnimationFrame(() => stamp.classList.add('stamp-pop'));
+}
+
+workbenchButtons.forEach(button => button.addEventListener('click', () => openStation(button.dataset.workbench)));
+document.querySelectorAll('[data-return]').forEach(button => button.addEventListener('click', () => returnToWorkbench(button.dataset.return)));
 
 // Station 1: the OR gate mystery. Each input combination can be recorded once.
 const inputSwitches = [...document.querySelectorAll('[data-input]')];
@@ -89,7 +121,10 @@ function renderReadings() {
   if (circuitReadings.size === 0) {
     const row = document.createElement('tr');
     row.className = 'empty-reading';
-    row.innerHTML = '<td colspan="3">No readings yet</td>';
+    const cell = document.createElement('td');
+    cell.colSpan = 3;
+    cell.textContent = 'No readings yet';
+    row.append(cell);
     readingsBody.append(row);
     return;
   }
@@ -188,7 +223,6 @@ document.querySelector('#run-test').addEventListener('click', async event => {
     row.classList.remove('reading-now', 'correct-reading', 'wrong-reading');
     row.querySelector('.reading-result').textContent = 'Waiting';
   });
-
   const outcomes = [];
   for (const row of sensorRows) {
     if (token !== runToken) return;
@@ -205,7 +239,6 @@ document.querySelector('#run-test').addEventListener('click', async event => {
     row.querySelector('.reading-result').textContent = `Detected ${predicted} · ${correct ? 'correct' : 'wrong'}`;
     robotFeedback.textContent = `Reading ${reading}: expected ${actual}, detected ${predicted}.`;
   }
-
   const failed = outcomes.filter(outcome => !outcome.correct);
   if (failed.length === 0) {
     robotFeedback.textContent = `All four readings were classified correctly with threshold ${cut}. Calibration complete!`;
@@ -223,7 +256,6 @@ document.querySelector('#reset-pass').addEventListener('click', () => {
   circuitReadings.clear();
   plan.clear();
   try { localStorage.removeItem(STORAGE_KEY); } catch { /* Storage may be unavailable. */ }
-
   inputSwitches.forEach(button => button.setAttribute('aria-pressed', 'false'));
   updateCircuit();
   renderReadings();
@@ -244,7 +276,9 @@ document.querySelector('#reset-pass').addEventListener('click', () => {
   robotFeedback.textContent = 'Simulation inspired by my EV3 sensor calibration work.';
   document.querySelector('#run-test').disabled = false;
   document.querySelectorAll('.stamp').forEach(stamp => stamp.classList.remove('stamp-pop'));
+  returnToWorkbench(activeStation || 'circuit', { focus: false });
   renderPass();
+  document.querySelector('#workbench-title').focus({ preventScroll: true });
 });
 
 document.querySelector('#print-pass').addEventListener('click', () => window.print());

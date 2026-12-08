@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Meet Mahammad Ismayilov and earn three stamps in his interactive Engineering Field Pass.">
+  <meta name="description" content="Meet Mahammad Ismayilov and explore his Engineering Field Pass. Earn three stamps through interactive semester challenges.">
   <meta name="theme-color" content="#07111f">
   <title>About | Mahammad Ismayilov</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/workbench.css">
   <script src="js/main.js" defer></script>
   <script src="js/console.js" defer></script>
 </head>
@@ -48,19 +49,46 @@
         </ol>
       </section>
 
+      <section class="semester-workbench" id="semester-workbench" aria-labelledby="workbench-title">
+        <div class="workbench-heading">
+          <p class="label">SEMESTER WORKBENCH</p>
+          <h3 id="workbench-title" tabindex="-1">Three objects from my semester at ADA.</h3>
+          <p>Three objects from my semester at ADA. Pick one and try what I did.</p>
+        </div>
+        <div class="workbench-desk" role="group" aria-label="Choose an object and its challenge">
+          <button type="button" class="workbench-object" data-workbench="circuit" aria-controls="station-circuit" aria-label="Open the Circuit Builder challenge">
+            <span class="object-art breadboard-art" aria-hidden="true"><span class="board-switch switch-one"></span><span class="board-switch switch-two"></span><span class="board-led"></span><span class="board-traces"></span></span>
+            <span class="object-name">Breadboard</span>
+            <span class="object-detail">Two switches · one LED</span>
+            <span class="object-stamp" data-stamp-status="circuit">Challenge ready</span>
+          </button>
+          <button type="button" class="workbench-object" data-workbench="classroom" aria-controls="station-classroom" aria-label="Open the Classroom Problem Solver challenge">
+            <span class="object-art laptop-art" aria-hidden="true"><span class="laptop-screen"><span class="screen-lines"></span></span><span class="laptop-base"></span></span>
+            <span class="object-name">Open laptop</span>
+            <span class="object-detail">Lesson materials ready</span>
+            <span class="object-stamp" data-stamp-status="classroom">Challenge ready</span>
+          </button>
+          <button type="button" class="workbench-object" data-workbench="robot" aria-controls="station-robot" aria-label="Open the Robot Calibrator challenge">
+            <span class="object-art sensor-art" aria-hidden="true"><span class="sensor-brick"><span class="sensor-window"></span><span class="sensor-port"></span></span><span class="sensor-beam"></span></span>
+            <span class="object-name">EV3 color sensor</span>
+            <span class="object-detail">Read the tape · find the threshold</span>
+            <span class="object-stamp" data-stamp-status="robot">Challenge ready</span>
+          </button>
+        </div>
+      </section>
+
       <div class="field-stations">
-        <section class="station" id="station-circuit" aria-labelledby="circuit-title">
+        <section class="station" id="station-circuit" aria-labelledby="circuit-title" hidden>
+          <button type="button" class="return-workbench" data-return="circuit">← Back to workbench</button>
           <p class="label">STATION 1 · DIGITAL ELECTRONICS</p>
-          <h3 id="circuit-title">Mystery Gate</h3>
+          <h3 id="circuit-title" tabindex="-1">Mystery Gate</h3>
           <p class="mystery-prompt">The gate name is hidden. Test the switches, record each input combination once, and use your readings to identify the gate.</p>
           <div class="circuit" aria-label="Mystery logic gate test circuit">
             <div class="inputs" aria-label="Input switches">
               <button type="button" class="switch" data-input="A" aria-pressed="false" aria-label="Switch A, currently off">A · 0</button>
               <button type="button" class="switch" data-input="B" aria-pressed="false" aria-label="Switch B, currently off">B · 0</button>
             </div>
-            <span class="wire" aria-hidden="true"></span>
-            <span class="gate" aria-label="Mystery gate">?</span>
-            <span class="wire" aria-hidden="true"></span>
+            <span class="wire" aria-hidden="true"></span><span class="gate" aria-label="Mystery gate">?</span><span class="wire" aria-hidden="true"></span>
             <output class="field-led" id="field-led" aria-live="polite" aria-label="LED output">LED OFF</output>
           </div>
           <p class="circuit-state" id="circuit-state" aria-live="polite">Inputs: A = 0, B = 0 · LED OFF</p>
@@ -75,11 +103,7 @@
           <p class="feedback" id="logic-feedback" role="status" aria-live="polite"></p>
           <fieldset class="gate-guesses" id="gate-guesses">
             <legend>Which gate matches your observations?</legend>
-            <div class="controls">
-              <button type="button" data-gate-guess="OR">OR</button>
-              <button type="button" data-gate-guess="AND">AND</button>
-              <button type="button" data-gate-guess="XOR">XOR</button>
-            </div>
+            <div class="controls"><button type="button" data-gate-guess="OR">OR</button><button type="button" data-gate-guess="AND">AND</button><button type="button" data-gate-guess="XOR">XOR</button></div>
           </fieldset>
           <div class="station-reward" id="logic-reveal" hidden>
             <img src="assets/logic.webp" alt="Breadboard circuit for the OR gate I built and explained for Team 36" loading="lazy">
@@ -87,9 +111,10 @@
           </div>
         </section>
 
-        <section class="station" id="station-classroom" aria-labelledby="classroom-title">
+        <section class="station" id="station-classroom" aria-labelledby="classroom-title" hidden>
+          <button type="button" class="return-workbench" data-return="classroom">← Back to workbench</button>
           <p class="label">STATION 2 · SCHOOL OUTREACH</p>
-          <h3 id="classroom-title">The Projector Is Missing</h3>
+          <h3 id="classroom-title" tabindex="-1">The Projector Is Missing</h3>
           <p class="scenario">You arrive at the school with your AI lesson ready. The classroom has no projector.</p>
           <p>Build a two-step plan. Choose one action for each step; you can attempt this station in any order.</p>
           <div class="plan-step">
@@ -113,17 +138,13 @@
           </div>
         </section>
 
-        <section class="station" id="station-robot" aria-labelledby="robot-title">
+        <section class="station" id="station-robot" aria-labelledby="robot-title" hidden>
+          <button type="button" class="return-workbench" data-return="robot">← Back to workbench</button>
           <p class="label">STATION 3 · ROBOTICS</p>
-          <h3 id="robot-title">Find the Tape</h3>
+          <h3 id="robot-title" tabindex="-1">Find the Tape</h3>
           <p>Set a threshold between the dark tape and the light floor. The sensor treats readings at or below the threshold as tape.</p>
-          <div class="calibration-readings" aria-label="Calibration readings">
-            <span>Dark tape <strong>20</strong></span>
-            <span>Light floor <strong>80</strong></span>
-          </div>
-          <label class="threshold-control" for="threshold">Sensor threshold <output id="threshold-value" for="threshold">50</output>
-            <input id="threshold" type="range" min="20" max="80" value="50" step="1">
-          </label>
+          <div class="calibration-readings" aria-label="Calibration readings"><span>Dark tape <strong>20</strong></span><span>Light floor <strong>80</strong></span></div>
+          <label class="threshold-control" for="threshold">Sensor threshold <output id="threshold-value" for="threshold">50</output><input id="threshold" type="range" min="20" max="80" value="50" step="1"></label>
           <p class="threshold-note">Move the slider with touch, arrow keys, Home, or End.</p>
           <button type="button" class="action-button" id="run-test">Run test</button>
           <ol class="sensor-track" id="sensor-track" aria-label="Sensor test readings">
