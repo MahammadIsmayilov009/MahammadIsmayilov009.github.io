@@ -9,6 +9,8 @@ A personal portfolio for SITE 1101 Project 04 at ADA University. I’m an Electr
 - **Home (`index.html`)** — introduction, portrait, and photo cards linking to each project.
 - **About (`about.html`)** — biography and the interactive **Engineering Field Pass**.
 - **Projects (`projects.html`)** — project directory.
+- **My Street (`my-street.html`)** — an illustrated, interactive tour of five places connected to my story.
+- **Follow the Line (`follow-the-line.html`)** — a keyboard- and touch-controlled interactive résumé route.
 - **Logic Gates (`logic.html`)** — Team 36’s breadboard project and an OR/AND/XOR/NOT simulator.
 - **Hour of AI (`ai.html`)** — school lesson story and a brightness-classifier simulation.
 - **LEGO Mindstorms EV3 (`robot.html`)** — tape-following robot story and a color-sensor calibration simulation.
@@ -28,6 +30,8 @@ Available destinations:
 - `home` → `index.html`
 - `about` → `about.html`
 - `projects` → `projects.html`
+- `street` → `my-street.html`
+- `follow` → `follow-the-line.html`
 - `logic` → `logic.html`
 - `ai` → `ai.html`
 - `robot` → `robot.html`

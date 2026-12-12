@@ -98,6 +98,7 @@ const led = document.querySelector('#field-led');
 const circuitState = document.querySelector('#circuit-state');
 const logicFeedback = document.querySelector('#logic-feedback');
 const readingsBody = document.querySelector('#truth-readings');
+const gateGuessButtons = [...document.querySelectorAll('[data-gate-guess]')];
 
 function inputOn(button) {
   return button.getAttribute('aria-pressed') === 'true';
@@ -153,7 +154,11 @@ document.querySelector('#record-reading').addEventListener('click', () => {
   }
   circuitReadings.set(key, { a, b, output: evaluateGate('OR', a, b) });
   renderReadings();
-  logicFeedback.textContent = 'Reading recorded. Try another input combination.';
+  const allReadingsRecorded = circuitReadings.size === 4;
+  gateGuessButtons.forEach(button => { button.disabled = !allReadingsRecorded; });
+  logicFeedback.textContent = allReadingsRecorded
+    ? 'All four readings recorded. Use them to identify the gate.'
+    : 'Reading recorded. Try another input combination.';
 });
 
 function gateHint(guess) {
@@ -164,6 +169,10 @@ function gateHint(guess) {
 
 document.querySelectorAll('[data-gate-guess]').forEach(button => button.addEventListener('click', () => {
   if (earned.has('circuit')) return;
+  if (circuitReadings.size < 4) {
+    logicFeedback.textContent = 'Record all four input combinations before choosing a gate.';
+    return;
+  }
   if (button.dataset.gateGuess === 'OR') {
     logicFeedback.textContent = 'Correct! The hidden gate is OR.';
     document.querySelector('#gate-guesses').hidden = true;
@@ -213,11 +222,12 @@ threshold.addEventListener('input', () => {
   thresholdValue.textContent = threshold.value;
 });
 
-document.querySelector('#run-test').addEventListener('click', async event => {
+const runTestButton = document.querySelector('#run-test');
+runTestButton.addEventListener('click', async () => {
   if (earned.has('robot')) return;
   const token = ++runToken;
   const cut = Number(threshold.value);
-  event.currentTarget.disabled = true;
+  runTestButton.disabled = true;
   robotFeedback.textContent = 'Testing sensor readings…';
   sensorRows.forEach(row => {
     row.classList.remove('reading-now', 'correct-reading', 'wrong-reading');
@@ -246,7 +256,7 @@ document.querySelector('#run-test').addEventListener('click', async event => {
   } else {
     const first = failed[0];
     robotFeedback.textContent = `Reading ${first.reading} should be ${first.actual}, but threshold ${cut} classified it as ${first.predicted}. Adjust the slider and try again.`;
-    event.currentTarget.disabled = false;
+    runTestButton.disabled = false;
   }
 });
 
@@ -261,6 +271,7 @@ document.querySelector('#reset-pass').addEventListener('click', () => {
   renderReadings();
   logicFeedback.textContent = '';
   document.querySelector('#gate-guesses').hidden = false;
+  gateGuessButtons.forEach(button => { button.disabled = true; });
   document.querySelectorAll('[data-plan]').forEach(card => {
     card.disabled = false;
     card.setAttribute('aria-pressed', 'false');

@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#07111f">
   <title>LEGO Mindstorms EV3 | Mahammad Ismayilov</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script src="js/console.js" defer></script>
   <script src="js/demos.js" defer></script>
 </head>
@@ -17,7 +18,7 @@
     <nav aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="projects.html" aria-current="location">Projects</a>
       <button type="button" class="terminal-launch" aria-label="Open navigation console" title="Open console with the backtick key">Console</button>
     </nav>
   </header>
@@ -39,6 +40,7 @@
       </div>
     </article>
     <section class="demo" data-demo="robot" aria-labelledby="demo-title">
+      <p class="label">SENSOR SIMULATION · NOT THE PHYSICAL ROBOT</p>
       <h2 id="demo-title">Calibrate the tape sensor</h2>
       <p>Try different reflected-light readings from 0 to 100. The midpoint between tape and floor is the decision threshold in this simulation.</p>
       <label>Tape reading <input type="range" min="0" max="100" value="18" id="tape"></label>

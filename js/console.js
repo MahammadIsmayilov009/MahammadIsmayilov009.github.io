@@ -2,6 +2,8 @@ const destinations = {
   home: 'index.html',
   about: 'about.html',
   projects: 'projects.html',
+  street: 'my-street.html',
+  follow: 'follow-the-line.html',
   logic: 'logic.html',
   ai: 'ai.html',
   robot: 'robot.html',

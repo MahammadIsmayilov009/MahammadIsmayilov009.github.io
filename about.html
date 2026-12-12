@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#07111f">
   <title>About | Mahammad Ismayilov</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/workbench.css">
   <script src="js/main.js" defer></script>
   <script src="js/console.js" defer></script>
@@ -84,12 +85,12 @@
           <p class="label">STATION 1 · DIGITAL ELECTRONICS</p>
           <h3 id="circuit-title" tabindex="-1">Mystery Gate</h3>
           <p class="mystery-prompt">The gate name is hidden. Test the switches, record each input combination once, and use your readings to identify the gate.</p>
-          <div class="circuit" aria-label="Mystery logic gate test circuit">
-            <div class="inputs" aria-label="Input switches">
+          <div class="circuit" role="group" aria-label="Mystery logic gate test circuit">
+            <div class="inputs" role="group" aria-label="Input switches">
               <button type="button" class="switch" data-input="A" aria-pressed="false" aria-label="Switch A, currently off">A · 0</button>
               <button type="button" class="switch" data-input="B" aria-pressed="false" aria-label="Switch B, currently off">B · 0</button>
             </div>
-            <span class="wire" aria-hidden="true"></span><span class="gate" aria-label="Mystery gate">?</span><span class="wire" aria-hidden="true"></span>
+            <span class="wire" aria-hidden="true"></span><span class="gate" role="img" aria-label="Mystery gate">?</span><span class="wire" aria-hidden="true"></span>
             <output class="field-led" id="field-led" aria-live="polite" aria-label="LED output">LED OFF</output>
           </div>
           <p class="circuit-state" id="circuit-state" aria-live="polite">Inputs: A = 0, B = 0 · LED OFF</p>
@@ -104,7 +105,7 @@
           <p class="feedback" id="logic-feedback" role="status" aria-live="polite"></p>
           <fieldset class="gate-guesses" id="gate-guesses">
             <legend>Which gate matches your observations?</legend>
-            <div class="controls"><button type="button" data-gate-guess="OR">OR</button><button type="button" data-gate-guess="AND">AND</button><button type="button" data-gate-guess="XOR">XOR</button></div>
+            <div class="controls"><button type="button" data-gate-guess="OR" disabled>OR</button><button type="button" data-gate-guess="AND" disabled>AND</button><button type="button" data-gate-guess="XOR" disabled>XOR</button></div>
           </fieldset>
           <div class="station-reward" id="logic-reveal" hidden>
             <img src="assets/logic.webp" alt="Breadboard circuit for the OR gate I built and explained for Team 36" loading="lazy">
